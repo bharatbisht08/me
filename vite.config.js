@@ -35,7 +35,8 @@ function seoTags(overrides) {
  * work for crawlers that don't execute JavaScript. `data-rh` lets
  * react-helmet-async take them over at runtime instead of duplicating them.
  *
- * Also emits dist/pricing/index.html with the pricing page's own tags.
+ * Also emits dist/pricing/index.html and dist/projects/index.html with each
+ * page's own tags.
  */
 function seoHtml() {
   let outDir = 'dist';
@@ -57,9 +58,15 @@ function seoHtml() {
       const start = html.indexOf(SEO_START);
       const end = html.indexOf(SEO_END) + SEO_END.length;
       if (start < 0 || end < start) return;
-      const pricingHtml = html.slice(0, start) + seoTags(pricingPage.seo) + html.slice(end);
-      mkdirSync(resolve(outDir, 'pricing'), { recursive: true });
-      writeFileSync(resolve(outDir, 'pricing', 'index.html'), pricingHtml);
+      // One HTML file per page, each with its own SEO tags.
+      const pages = [
+        { dir: 'pricing', seo: pricingPage.seo },
+        { dir: 'projects', seo: portfolio.projects.page.seo },
+      ];
+      for (const { dir, seo } of pages) {
+        mkdirSync(resolve(outDir, dir), { recursive: true });
+        writeFileSync(resolve(outDir, dir, 'index.html'), html.slice(0, start) + seoTags(seo) + html.slice(end));
+      }
     },
   };
 }

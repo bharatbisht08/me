@@ -22,7 +22,7 @@ function IconLink({ href, label, icon }) {
  * Live project card. The whole card opens the detail modal (stretched button
  * on the title); the website / LMS icons stay independently clickable.
  */
-export default function ProjectCard({ project, labels, onOpen }) {
+export default function ProjectCard({ project, labels, onOpen, headingAs: Heading = 'h4' }) {
   const label = `${labels.visitSite}: ${project.name}`;
 
   return (
@@ -40,7 +40,7 @@ export default function ProjectCard({ project, labels, onOpen }) {
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-heading text-lg font-semibold leading-snug text-fg">
+          <Heading className="font-heading text-lg font-semibold leading-snug text-fg">
             <button
               type="button"
               onClick={onOpen}
@@ -49,7 +49,7 @@ export default function ProjectCard({ project, labels, onOpen }) {
             >
               {project.name}
             </button>
-          </h4>
+          </Heading>
           <div className="-mr-3 -mt-2.5 flex shrink-0 sm:-mr-2 sm:-mt-1">
             <IconLink href={project.lmsUrl} label={`${labels.openLms}: ${project.name}`} icon="layout" />
             <IconLink href={project.url} label={label} icon="arrow-up-right" />

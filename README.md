@@ -65,6 +65,18 @@ Put images in `public/` and reference them from the data file with a leading sla
   `'wordpress'` (add `lmsUrl` for a lending platform's LMS).
 - Social share image: `public/og-image.png` (1200×630). A generated placeholder is included.
 
+## Live projects page
+
+`/projects` lists every live project (with filters, details and a "connect" block); the
+home page shows a compact preview — work areas as small tiles plus the projects marked
+`featured: true` in `projects.live.items` — and links to the full page.
+
+- Shareable links: `/projects?category=lending`, `/projects?project=salaryontime`
+  (opens that project's details; the back button closes it).
+- Stats (live projects, lending platforms, LMS systems, WordPress sites) are counted
+  from the data automatically.
+- Page copy and SEO live in `projects.page` in `portfolio.js`.
+
 ## Pricing page
 
 `/pricing` is a separate page (react-router). **All prices live in
@@ -141,11 +153,11 @@ src/
   WCAG AA colour contrast, `prefers-reduced-motion` respected everywhere.
 - **Performance:** below-the-fold sections are code-split with `React.lazy`, images are
   lazy-loaded, and animations use transform/opacity only.
-- **Routing & 404:** `/` and `/pricing` (react-router); anything else renders the custom
+- **Routing & 404:** `/`, `/projects` and `/pricing` (react-router); anything else renders the custom
   404 page. Configure your host to serve `index.html` for unknown paths (Netlify:
   `/* /index.html 200`; Vercel does this for SPAs; GitHub Pages: copy `index.html` to
-  `404.html`). The build also writes `dist/pricing/index.html` with the pricing page's own
-  SEO tags, so shared `/pricing` links get the right preview.
+  `404.html`). The build also writes `dist/pricing/index.html` and `dist/projects/index.html`
+  with each page's own SEO tags, so shared links get the right preview.
 
 ## Themes & design tokens
 

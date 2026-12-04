@@ -8,6 +8,8 @@ import useGoToSection from '@/hooks/useGoToSection';
 import { Badge, Button, Container, Icon, SocialLinks } from '@/components/ui';
 import Logo from './Logo';
 
+const PAGES_WITH_OWN_CTA = ['/pricing', '/projects'];
+
 export default function Footer() {
   const { personal, availability, navigation, footer } = portfolio;
   const { cta } = footer;
@@ -18,8 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-border">
-      {/* ---------- Closing CTA (the pricing page has its own) ---------- */}
-      {pathname !== '/pricing' && (
+      {/* ---------- Closing CTA (pages with their own CTA skip it) ---------- */}
+      {!PAGES_WITH_OWN_CTA.includes(pathname) && (
       <div className="relative isolate">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="bg-dots mask-radial-fade absolute inset-0 opacity-60" />

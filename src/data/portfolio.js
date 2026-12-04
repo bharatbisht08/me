@@ -123,7 +123,7 @@ const portfolio = {
       { label: 'About', target: 'about' },
       { label: 'Skills', target: 'skills' },
       { label: 'Experience', target: 'experience' },
-      { label: 'Projects', target: 'projects' },
+      { label: 'Projects', to: '/projects' }, // a separate page
       { label: 'Services', target: 'services' },
       { label: 'Pricing', to: '/pricing' }, // a separate page
       { label: 'Contact', target: 'contact' },
@@ -560,6 +560,7 @@ const portfolio = {
       items: [
         {
           id: 'salaryontime',
+          featured: true, // shown in the compact home-page preview
           name: 'SalaryOnTime',
           category: 'lending',
           url: 'https://salaryontime.com/',
@@ -588,6 +589,7 @@ const portfolio = {
         },
         {
           id: 'emergencypaisa',
+          featured: true, // shown in the compact home-page preview
           name: 'Emergency Paisa',
           category: 'lending',
           url: 'https://emergencypaisa.com/',
@@ -630,6 +632,7 @@ const portfolio = {
         },
         {
           id: 'aerialtakeoff',
+          featured: true, // shown in the compact home-page preview
           name: 'Aerial Takeoff',
           category: 'wordpress',
           url: 'https://aerialtakeoff.com/',
@@ -687,6 +690,51 @@ const portfolio = {
 
     // TODO: set your GitHub profile URL — the button is hidden while empty.
     viewAll: { label: 'View All on GitHub', href: '', icon: 'github' },
+
+    // Counts are calculated from `live.items` — only the labels live here.
+    stats: [
+      { id: 'live', label: 'Live projects' },
+      { id: 'lending', label: 'Lending platforms' },
+      { id: 'lms', label: 'Loan management systems' },
+      { id: 'wordpress', label: 'WordPress websites' },
+    ],
+
+    // Compact preview on the home page.
+    home: {
+      workAreasTitle: 'What I build',
+      liveSubtitle: 'A few of the platforms I have built — all live and in use today.',
+      viewAll: 'View all {count} live projects',
+      viewDetails: 'See details',
+    },
+
+    // The separate /projects page.
+    page: {
+      seo: {
+        title: `Live Projects — Lending Platforms & WordPress Websites | ${NAME}`,
+        description:
+          'Live projects by Bharat Bisht: lending platforms with loan management systems (SalaryOnTime, SuryaLoan, Emergency Paisa, Loan10Minute, B4Salary) and WordPress business websites.',
+        path: '/projects',
+      },
+      hero: {
+        badge: '{count} live projects',
+        title: 'Live projects, in production',
+        subtitle:
+          'Lending platforms with their loan management systems, and business websites built on WordPress — all live and used every day.',
+        primaryCta: { label: 'Hire Me', target: 'contact', icon: 'arrow-right' },
+        secondaryCta: { label: 'View Pricing', to: '/pricing', icon: 'tag' },
+      },
+      connect: {
+        eyebrow: "Let's talk",
+        title: 'Want something like this for your business?',
+        text: 'Tell me what you need — I reply within 24 hours. Prefer a quick chat? Message me on WhatsApp.',
+        primary: { label: 'Start a Project', target: 'contact', icon: 'arrow-right' },
+        whatsapp: {
+          label: 'Chat on WhatsApp',
+          message: `Hi ${NAME.split(' ')[0]}, I saw your live projects and would like to discuss a website.`,
+        },
+        pricing: { label: 'See pricing', to: '/pricing' },
+      },
+    },
   },
 
   /* ------------------------------------------------------------------ */

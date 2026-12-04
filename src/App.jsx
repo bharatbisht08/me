@@ -7,6 +7,9 @@ import NotFound from '@/components/layout/NotFound';
 import Home from '@/pages/Home';
 
 const Pricing = lazy(() => import('@/pages/Pricing'));
+const LiveProjects = lazy(() => import('@/pages/LiveProjects'));
+
+const PageFallback = <div className="min-h-screen" aria-hidden="true" />;
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -20,8 +23,16 @@ export default function App() {
             <Route
               path="pricing"
               element={
-                <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+                <Suspense fallback={PageFallback}>
                   <Pricing />
+                </Suspense>
+              }
+            />
+            <Route
+              path="projects"
+              element={
+                <Suspense fallback={PageFallback}>
+                  <LiveProjects />
                 </Suspense>
               }
             />

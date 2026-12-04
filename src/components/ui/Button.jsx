@@ -1,5 +1,5 @@
 import { forwardRef, isValidElement } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/utils/cn';
 import useGoToSection from '@/hooks/useGoToSection';
 import Icon from './Icon';
@@ -60,6 +60,7 @@ const Button = forwardRef(function Button(
   ref,
 ) {
   const goToSection = useGoToSection();
+  const { pathname } = useLocation();
   const classes = cn(base, variants[variant], sizes[size], loading && 'disabled:opacity-100', className);
   const iconSize = iconSizes[size];
 
@@ -111,7 +112,7 @@ const Button = forwardRef(function Button(
     return (
       <a
         ref={ref}
-        href={href ?? `#${scrollTo}`}
+        href={href ?? (pathname === '/' ? `#${scrollTo}` : `/#${scrollTo}`)}
         className={classes}
         onClick={handleClick}
         {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
