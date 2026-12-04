@@ -1,14 +1,6 @@
 import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 },
-  }),
-};
+import { fadeUp } from '@/utils/motion';
 
 /**
  * SectionHeading

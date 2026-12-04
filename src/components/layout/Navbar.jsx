@@ -2,18 +2,20 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
 import { cn } from '@/utils/cn';
-import { scrollToSection, scrollToTop } from '@/utils/scroll';
+import { EASE_OUT_EXPO } from '@/utils/motion';
+import { scrollToSection } from '@/utils/scroll';
 import useScrolled from '@/hooks/useScrolled';
 import useActiveSection from '@/hooks/useActiveSection';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
-import { Badge, Button, Container, Icon } from '@/components/ui';
+import { Badge, Button, Container, Icon, SocialLinks } from '@/components/ui';
+import Logo from './Logo';
 
 export default function Navbar() {
-  const { meta, navigation, personal, availability } = portfolio;
+  const { navigation, personal, availability } = portfolio;
   const { links, cta } = navigation;
 
   const [open, setOpen] = useState(false);
-  const scrolled = useScrolled();
+  const scrolled = useScrolled(20);
   const active = useActiveSection(links.map((link) => link.target));
   useLockBodyScroll(open);
 
@@ -21,7 +23,7 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
     return () => {
@@ -30,146 +32,186 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const handleNav = (event, target) => {
+  const go = (event, target) => {
     event.preventDefault();
     setOpen(false);
     scrollToSection(target);
   };
 
+  const glass = scrolled || open;
+
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300',
-        scrolled || open
-          ? 'border-border/80 bg-bg/75 backdrop-blur-xl backdrop-saturate-150'
-          : 'border-transparent bg-transparent',
-      )}
-    >
-      <Container as="nav" className="flex h-16 items-center justify-between gap-6">
-        {/* Logo */}
-        <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(false);
-            scrollToTop();
-          }}
-          aria-label={navigation.homeLabel}
-          className="group flex items-center gap-2.5 rounded-btn"
+    <>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+          glass
+            ? 'border-border/80 bg-bg/70 backdrop-blur-xl backdrop-saturate-150'
+            : 'border-transparent bg-transparent',
+        )}
+      >
+        <Container
+          as="nav"
+          aria-label={navigation.ariaLabel}
+          className="grid h-16 grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-btn border border-border bg-bg-surface font-heading text-sm font-semibold text-fg transition-colors group-hover:border-accent/50">
-            {personal.initials}
-          </span>
-          <span className="hidden font-mono text-sm text-fg-secondary transition-colors group-hover:text-fg sm:inline">
-            {meta.logoText}
-          </span>
-        </a>
+          <Logo className="justify-self-start" onClick={() => setOpen(false)} />
 
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.target}>
-              <a
-                href={`#${link.target}`}
-                onClick={(e) => handleNav(e, link.target)}
-                aria-current={active === link.target ? 'true' : undefined}
-                className={cn(
-                  'relative rounded-btn px-3 py-2 text-sm transition-colors',
-                  active === link.target ? 'text-fg' : 'text-fg-secondary hover:text-fg',
-                )}
-              >
-                {active === link.target && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-btn bg-bg-raised"
-                    transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                  />
-                )}
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          {/* Desktop links */}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {links.map((link) => {
+              const isActive = active === link.target;
+              return (
+                <li key={link.target}>
+                  <a
+                    href={`#${link.target}`}
+                    onClick={(e) => go(e, link.target)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'relative block rounded-btn px-3 py-2 text-sm transition-colors duration-200',
+                      isActive ? 'text-fg' : 'text-fg-secondary hover:text-fg',
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="absolute inset-0 -z-10 rounded-btn border border-border bg-bg-raised"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* Right side */}
-        <div className="flex items-center gap-2">
-          <Button
-            href={personal.resumeUrl}
-            external
-            variant="secondary"
-            size="sm"
-            leftIcon={cta.icon}
-            className="hidden md:inline-flex"
-          >
-            {cta.label}
-          </Button>
+          {/* Right side */}
+          <div className="flex items-center justify-self-end gap-2">
+            <Button
+              size="sm"
+              scrollTo={cta.target}
+              onClick={() => setOpen(false)}
+              className="px-3.5"
+            >
+              {cta.label}
+            </Button>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? navigation.closeMenuLabel : navigation.openMenuLabel}
+              className="grid h-8 w-8 place-items-center rounded-btn border border-border text-fg-secondary transition-colors hover:bg-bg-raised hover:text-fg lg:hidden"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={open ? 'close' : 'menu'}
+                  initial={{ opacity: 0, rotate: -90 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 90 }}
+                  transition={{ duration: 0.15 }}
+                  className="grid place-items-center"
+                >
+                  <Icon name={open ? 'close' : 'menu'} size={16} />
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
+        </Container>
+      </header>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? navigation.closeMenuLabel : navigation.openMenuLabel}
-            className="grid h-9 w-9 place-items-center rounded-btn border border-border text-fg-secondary transition-colors hover:bg-bg-raised hover:text-fg md:hidden"
-          >
-            <Icon name={open ? 'close' : 'menu'} size={18} />
-          </button>
-        </div>
-      </Container>
-
-      {/* Mobile menu */}
+      {/*
+        Mobile / tablet full-screen menu. Rendered outside <header> on purpose:
+        backdrop-filter on the header would otherwise trap this fixed element.
+      */}
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-border md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={navigation.menuLabel}
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bg/95 backdrop-blur-xl lg:hidden"
           >
-            <Container className="flex flex-col gap-1 py-4">
-              {links.map((link, i) => (
-                <motion.a
-                  key={link.target}
-                  href={`#${link.target}`}
-                  onClick={(e) => handleNav(e, link.target)}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.03 * i }}
-                  className={cn(
-                    'flex items-center justify-between rounded-btn px-3 py-3 text-base transition-colors',
-                    active === link.target
-                      ? 'bg-bg-raised text-fg'
-                      : 'text-fg-secondary hover:bg-bg-raised hover:text-fg',
-                  )}
-                >
-                  {link.label}
-                  <span className="font-mono text-xs text-fg-muted">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                </motion.a>
-              ))}
-              <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-4">
+            <Container className="flex min-h-full flex-col py-8">
+              <motion.ul
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
+                className="flex flex-col"
+              >
+                {links.map((link, i) => {
+                  const isActive = active === link.target;
+                  return (
+                    <motion.li
+                      key={link.target}
+                      variants={{
+                        hidden: { opacity: 0, y: 12 },
+                        visible: { opacity: 1, y: 0, transition: { ease: EASE_OUT_EXPO, duration: 0.5 } },
+                      }}
+                      className="border-b border-border"
+                    >
+                      <a
+                        href={`#${link.target}`}
+                        onClick={(e) => go(e, link.target)}
+                        aria-current={isActive ? 'location' : undefined}
+                        className={cn(
+                          'group flex items-baseline justify-between py-4 font-heading text-3xl font-medium tracking-tight transition-colors sm:text-4xl',
+                          isActive ? 'text-fg' : 'text-fg-secondary hover:text-fg',
+                        )}
+                      >
+                        <span className="flex items-baseline gap-4">
+                          <span className="font-mono text-xs text-accent-hover">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          {link.label}
+                        </span>
+                        <Icon
+                          name="arrow-up-right"
+                          size={20}
+                          className="text-fg-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+                        />
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </motion.ul>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: { delay: 0.3 } }}
+                className="mt-auto flex flex-col gap-6 pt-10"
+              >
                 {availability.isAvailable && (
-                  <Badge variant="success" dot pulse>
+                  <Badge variant="success" size="md" dot pulse className="self-start">
                     {availability.label}
                   </Badge>
                 )}
                 <Button
-                  href={personal.resumeUrl}
-                  external
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={cta.icon}
+                  size="lg"
+                  scrollTo={cta.target}
+                  rightIcon="arrow-right"
+                  onClick={() => setOpen(false)}
+                  className="w-full"
                 >
                   {cta.label}
                 </Button>
-              </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
+                    {navigation.menuSocialLabel}
+                  </span>
+                  <SocialLinks links={personal.socials} />
+                </div>
+              </motion.div>
             </Container>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

@@ -16,7 +16,7 @@ const portfolio = {
     title: 'Alex Carter — Full-Stack Engineer',
     description:
       'Full-stack engineer building fast, reliable products with React, Node.js and cloud infrastructure.',
-    logoText: 'alex.carter',
+    logoText: 'Alex Carter',
   },
 
   /* ------------------------------------------------------------------ */
@@ -48,7 +48,8 @@ const portfolio = {
   /* ------------------------------------------------------------------ */
   availability: {
     isAvailable: true,
-    label: 'Available for work',
+    label: 'Available for freelance & full-time work',
+    shortLabel: 'Open to work',
     unavailableLabel: 'Currently booked',
     note: 'Open to full-time roles and select freelance projects from January 2027.',
   },
@@ -65,10 +66,13 @@ const portfolio = {
       { label: 'Services', target: 'services' },
       { label: 'Contact', target: 'contact' },
     ],
-    cta: { label: 'Resume', icon: 'download' },
+    cta: { label: 'Hire Me', target: 'contact' },
     openMenuLabel: 'Open menu',
     closeMenuLabel: 'Close menu',
     homeLabel: 'Back to top',
+    ariaLabel: 'Primary',
+    menuLabel: 'Site menu',
+    menuSocialLabel: 'Elsewhere',
   },
 
   /* ------------------------------------------------------------------ */
@@ -76,18 +80,49 @@ const portfolio = {
   /* ------------------------------------------------------------------ */
   hero: {
     greeting: "Hi, I'm",
-    primaryCta: { label: 'View my work', target: 'projects', icon: 'arrow-right' },
-    secondaryCta: { label: 'Get in touch', target: 'contact', icon: 'mail' },
+    // Cycled by the typing animation. The first one is shown when motion is reduced.
+    roles: ['Full Stack Developer', 'React Specialist', 'UI Engineer'],
+    valueProp:
+      'I build fast, scalable and beautiful web apps that help businesses grow — from first prototype to production.',
+    ctas: {
+      hire: { label: 'Hire Me', target: 'contact', icon: 'arrow-right' },
+      work: { label: 'View My Work', target: 'projects' },
+      cv: { label: 'Download CV', icon: 'download' },
+    },
+    socialsLabel: 'Find me on',
+    scrollLabel: 'Scroll',
+    scrollTarget: 'about',
+    // Code-editor card on the right (desktop).
+    codeCard: {
+      filename: 'about-me.json',
+      language: 'JSON',
+      encoding: 'UTF-8',
+      content: {
+        name: 'Alex Carter',
+        role: 'Full Stack Developer',
+        location: 'Bengaluru, India',
+        experience: '5+ years',
+        stack: ['React', 'Node.js', 'TypeScript', 'AWS'],
+        focus: 'Fast, accessible products',
+        openToWork: true,
+        email: 'hello@example.com',
+      },
+    },
+    floatingTags: [
+      { label: 'React', icon: 'code' },
+      { label: 'Node.js', icon: 'server' },
+      { label: '5+ yrs', icon: 'briefcase' },
+    ],
   },
 
   /* ------------------------------------------------------------------ */
   /* Stats                                                               */
   /* ------------------------------------------------------------------ */
   stats: [
-    { value: 5, suffix: '+', label: 'Years of experience' },
-    { value: 40, suffix: '+', label: 'Projects shipped' },
-    { value: 25, suffix: '+', label: 'Happy clients' },
-    { value: 99.9, suffix: '%', label: 'Uptime on prod systems' },
+    { value: 5, suffix: '+', label: 'Years Experience' },
+    { value: 40, suffix: '+', label: 'Projects Completed' },
+    { value: 25, suffix: '+', label: 'Happy Clients' },
+    { value: 20, suffix: '+', label: 'Technologies' },
   ],
 
   /* ------------------------------------------------------------------ */
@@ -344,7 +379,19 @@ const portfolio = {
   /* Footer                                                              */
   /* ------------------------------------------------------------------ */
   footer: {
-    copyright: '© {year} Alex Carter. All rights reserved.',
+    cta: {
+      eyebrow: "What's next?",
+      title: 'Have a project in mind?',
+      titleAccent: "Let's build it together.",
+      subtitle:
+        'Tell me what you are building. I will reply within 24 hours with next steps — no obligation.',
+      primary: { label: 'Start a Project', target: 'contact', icon: 'arrow-right' },
+      secondary: { label: 'hello@example.com', href: 'mailto:hello@example.com', icon: 'mail' },
+    },
+    tagline: 'Full stack developer building fast, scalable web apps for startups and growing teams.',
+    quickLinksTitle: 'Quick links',
+    socialTitle: 'Connect',
+    copyright: '© {year} {name}. All rights reserved.',
     builtWith: 'Built with React, Tailwind CSS & Framer Motion.',
     backToTop: 'Back to top',
   },

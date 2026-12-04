@@ -14,11 +14,14 @@ export const scrollOptions = () => ({
   offset: NAV_OFFSET,
 });
 
-/** Smooth-scroll to a section by its element id (e.g. "projects"). */
+/**
+ * Smooth-scroll to a section by its element id (e.g. "projects").
+ * Returns false when the section isn't rendered (sections are added incrementally).
+ */
 export function scrollToSection(id) {
-  // Sections are added incrementally; ignore targets that aren't rendered yet.
-  if (!id || !document.getElementById(id)) return;
+  if (!id || !document.getElementById(id)) return false;
   scroller.scrollTo(id, scrollOptions());
+  return true;
 }
 
 /** Smooth-scroll to the top of the page. */

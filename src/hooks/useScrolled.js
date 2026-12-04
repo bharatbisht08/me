@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /** Returns true once the page has been scrolled past `threshold` pixels. */
-export default function useScrolled(threshold = 8) {
+export default function useScrolled(threshold = 20) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
