@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="relative isolate">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="bg-dots mask-radial-fade absolute inset-0 opacity-60" />
-          <div className="absolute left-1/2 top-1/2 h-[320px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[110px]" />
+          <div className="absolute left-1/2 top-1/2 h-[320px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.07] blur-[110px] dark:bg-accent/15" />
         </div>
 
         <Container className="py-20 md:py-28">
@@ -30,7 +30,7 @@ export default function Footer() {
           >
             <motion.p
               variants={fadeUp}
-              className="mb-5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-hover"
+              className="mb-5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-fg"
             >
               <span className="text-fg-muted">//</span> {cta.eyebrow}
             </motion.p>

@@ -27,7 +27,7 @@ export default function Card({
         'relative rounded-card border border-border bg-bg-surface shadow-card',
         paddings[padding],
         interactive &&
-          'transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-border-strong hover:bg-[#13131B] hover:shadow-card-hover',
+          'transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-border-strong hover:bg-bg-raised/40 hover:shadow-card-hover',
         className,
       )}
       {...props}

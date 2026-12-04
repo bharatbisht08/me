@@ -7,7 +7,7 @@ import { scrollToSection } from '@/utils/scroll';
 import useScrolled from '@/hooks/useScrolled';
 import useActiveSection from '@/hooks/useActiveSection';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
-import { Badge, Button, Container, Icon, SocialLinks } from '@/components/ui';
+import { Badge, Button, Container, Icon, SocialLinks, ThemeToggle } from '@/components/ui';
 import Logo from './Logo';
 
 export default function Navbar() {
@@ -93,6 +93,8 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="flex items-center justify-self-end gap-2">
+            {/* Hidden on the narrowest phones (no room) — available in the menu there. */}
+            <ThemeToggle className="hidden sm:grid" />
             <Button
               size="sm"
               scrollTo={cta.target}
@@ -171,7 +173,7 @@ export default function Navbar() {
                         )}
                       >
                         <span className="flex items-baseline gap-4">
-                          <span className="font-mono text-xs text-accent-hover">
+                          <span className="font-mono text-xs text-accent-fg">
                             {String(i + 1).padStart(2, '0')}
                           </span>
                           {link.label}
@@ -211,6 +213,12 @@ export default function Navbar() {
                     {navigation.menuSocialLabel}
                   </span>
                   <SocialLinks links={personal.socials} />
+                </div>
+                <div className="flex items-center justify-between border-t border-border pt-5">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
+                    {portfolio.ui.theme.menuLabel}
+                  </span>
+                  <ThemeToggle />
                 </div>
               </motion.div>
             </Container>

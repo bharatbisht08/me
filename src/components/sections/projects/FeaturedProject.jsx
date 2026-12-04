@@ -60,7 +60,7 @@ const FeaturedProject = forwardRef(function FeaturedProject(
       {/* Copy */}
       <div className={cn(reverse && 'lg:order-1')}>
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-hover">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-fg">
             {labels.featured}
           </p>
           {project.sample && <Badge variant="outline">{labels.sample}</Badge>}

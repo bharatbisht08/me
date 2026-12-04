@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      Theme: light by default; dark only if the visitor chose it before.
+      Runs before any CSS/JS so there is no flash of the wrong theme.
+    -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <!-- Title, description, Open Graph, Twitter and JSON-LD are generated from src/data/portfolio.js -->
     <!--seo-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,14 +25,15 @@
       rel="stylesheet"
     />
     <style>
-      /* Paint the dark background before CSS loads (no white flash). */
-      html { background: #0a0a0f; color-scheme: dark; }
+      /* Paint the right background before the stylesheet loads (no flash). */
+      html { background: #fafafa; color-scheme: light; }
+      html.dark { background: #0a0a0f; color-scheme: dark; }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="font-family: system-ui, sans-serif; color: #f5f5f7; padding: 2rem">
+      <p style="font-family: system-ui, sans-serif; padding: 2rem">
         This site needs JavaScript enabled.
       </p>
     </noscript>

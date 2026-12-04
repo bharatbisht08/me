@@ -35,7 +35,7 @@ function InfoCard({ card, copyLabel, onCopy }) {
 
   return (
     <li className="group flex items-center gap-4 rounded-card border border-border bg-bg-surface p-4 transition-colors duration-200 hover:border-border-strong">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-btn bg-accent/10 text-accent-hover ring-1 ring-inset ring-accent/25">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-btn bg-accent/10 text-accent-fg ring-1 ring-inset ring-accent/25">
         <Icon name={card.icon} size={18} />
       </span>
       <div className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ function InfoCard({ card, copyLabel, onCopy }) {
           })}
           className={cn(
             'touch-target block truncate text-sm font-medium text-fg sm:text-[15px]',
-            card.href && 'transition-colors hover:text-accent-hover',
+            card.href && 'transition-colors hover:text-accent-fg',
           )}
         >
           {card.value}
@@ -138,13 +138,13 @@ function SuccessState({ success, onReset }) {
     >
       <div className="relative mb-6 grid h-20 w-20 place-items-center">
         <div aria-hidden="true" className="absolute inset-0 rounded-full bg-success/15 blur-xl" />
-        <svg viewBox="0 0 52 52" className="relative h-20 w-20" aria-hidden="true">
+        <svg viewBox="0 0 52 52" className="relative h-20 w-20 text-success" aria-hidden="true">
           <motion.circle
             cx="26"
             cy="26"
             r="24"
             fill="none"
-            stroke="#22C55E"
+            stroke="currentColor"
             strokeWidth="2"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
@@ -153,7 +153,7 @@ function SuccessState({ success, onReset }) {
           <motion.path
             d="M15 27 l7.5 7.5 L37 19"
             fill="none"
-            stroke="#22C55E"
+            stroke="currentColor"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -213,7 +213,7 @@ function ContactForm({ form }) {
     <Card padding="none" className="relative overflow-hidden p-6 sm:p-8">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-48 w-72 rounded-full bg-accent/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-0 h-48 w-72 rounded-full bg-accent/[0.05] blur-3xl dark:bg-accent/10"
       />
       <AnimatePresence mode="wait" initial={false}>
         {status === 'success' ? (
@@ -312,7 +312,7 @@ function ContactForm({ form }) {
                     messageLength > maxLength
                       ? 'text-danger'
                       : messageLength > maxLength * 0.9
-                        ? 'text-[#FBBF24]'
+                        ? 'text-amber-700 dark:text-amber-400'
                         : 'text-fg-muted',
                   )}
                 >

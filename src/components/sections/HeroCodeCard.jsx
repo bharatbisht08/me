@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui';
 /* ---------- Tiny JSON → highlighted tokens ---------- */
 
 const tokenClass = {
-  key: 'text-accent-hover',
+  key: 'text-accent-fg',
   string: 'text-fg',
   boolean: 'text-success',
   number: 'text-success',
@@ -58,21 +58,21 @@ export default function HeroCodeCard({ card, tags = [], statusLabel }) {
       {/* Glow behind the card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-10 rounded-[40px] bg-accent/15 blur-3xl"
+        className="pointer-events-none absolute -inset-10 rounded-[40px] bg-accent/[0.07] blur-3xl dark:bg-accent/15"
       />
 
       {/* Gradient frame */}
-      <div className="relative rounded-[14px] bg-gradient-to-b from-accent/50 via-border to-border/40 p-px shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
+      <div className="relative rounded-[14px] bg-gradient-to-b from-accent/50 via-border to-border/40 p-px shadow-elevated">
         <div className="overflow-hidden rounded-card bg-bg-surface/95 backdrop-blur">
           {/* Title bar */}
           <div className="flex items-center gap-3 border-b border-border bg-bg/60 px-4 py-3">
             <div className="flex gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2E2E42]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2E2E42]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2E2E42]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+              <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
+              <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
             </div>
             <div className="flex items-center gap-2 rounded-md border border-border bg-bg-surface px-2.5 py-1 font-mono text-xs text-fg-secondary">
-              <Icon name="file" size={12} className="text-accent-hover" />
+              <Icon name="file" size={12} className="text-accent-fg" />
               {card.filename}
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function HeroCodeCard({ card, tags = [], statusLabel }) {
             transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
             className="flex items-center gap-2 rounded-full border border-border bg-bg-raised/90 px-3 py-1.5 font-mono text-xs text-fg shadow-card backdrop-blur"
           >
-            <Icon name={tag.icon} size={13} className="text-accent-hover" />
+            <Icon name={tag.icon} size={13} className="text-accent-fg" />
             {tag.label}
           </motion.div>
         </motion.div>

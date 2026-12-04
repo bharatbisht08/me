@@ -23,7 +23,7 @@ function Panel({ onClose, labelledBy, className, children }) {
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-[#05050A]/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm dark:bg-[#05050A]/80"
       />
       <motion.div
         ref={panelRef}
@@ -36,7 +36,7 @@ function Panel({ onClose, labelledBy, className, children }) {
         exit={{ opacity: 0, y: 24, scale: 0.98 }}
         transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
         className={cn(
-          'relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-card border border-border bg-bg-surface shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] outline-none sm:rounded-card',
+          'relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-card border border-border bg-bg-surface shadow-elevated outline-none sm:rounded-card',
           className,
         )}
       >

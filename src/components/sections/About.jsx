@@ -15,7 +15,7 @@ function Portrait({ personal, availability }) {
         className="absolute inset-0 translate-x-3 translate-y-3 rounded-card border border-accent/40 sm:translate-x-4 sm:translate-y-4"
       />
       {/* Gradient frame */}
-      <div className="relative rounded-card bg-gradient-to-br from-accent/70 via-border to-border/40 p-px shadow-[0_30px_80px_-24px_rgba(0,0,0,0.9)]">
+      <div className="relative rounded-card bg-gradient-to-br from-accent/70 via-border to-border/40 p-px shadow-elevated">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[11px] bg-bg-surface">
           {showImage ? (
             <img
@@ -34,7 +34,7 @@ function Portrait({ personal, availability }) {
               <div className="bg-dots mask-radial-fade absolute inset-0" aria-hidden="true" />
               <div
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-3xl"
+                className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.12] blur-3xl dark:bg-accent/25"
               />
               <span
                 aria-hidden="true"
@@ -115,7 +115,7 @@ export default function About() {
                       oddFacts && i === about.facts.length - 1 && 'sm:col-span-2',
                     )}
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-btn border border-border bg-bg-raised text-accent-hover">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-btn border border-border bg-bg-raised text-accent-fg">
                       <Icon name={fact.icon} size={16} />
                     </span>
                     <div className="min-w-0">
@@ -136,7 +136,7 @@ export default function About() {
                     key={value.title}
                     className="group rounded-card border border-border bg-bg-surface p-5 transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-border-strong"
                   >
-                    <span className="mb-4 grid h-9 w-9 place-items-center rounded-btn bg-accent/10 text-accent-hover ring-1 ring-inset ring-accent/25 transition-colors group-hover:bg-accent/15">
+                    <span className="mb-4 grid h-9 w-9 place-items-center rounded-btn bg-accent/10 text-accent-fg ring-1 ring-inset ring-accent/25 transition-colors group-hover:bg-accent/15">
                       <Icon name={value.icon} size={17} />
                     </span>
                     <p className="font-heading text-base font-semibold text-fg">{value.title}</p>

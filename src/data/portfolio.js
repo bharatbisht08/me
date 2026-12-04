@@ -49,7 +49,7 @@ const portfolio = {
     ogImageAlt: `${NAME} — Full-Stack Software Engineer`,
     twitterHandle: '', // e.g. '@yourhandle'
     locale: 'en_IN',
-    themeColor: '#0A0A0F',
+    themeColor: { light: '#FAFAFA', dark: '#0A0A0F' }, // browser UI colour per theme
   },
 
   /* ------------------------------------------------------------------ */
@@ -57,6 +57,11 @@ const portfolio = {
   /* ------------------------------------------------------------------ */
   ui: {
     skipToContent: 'Skip to content',
+    theme: {
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
+      menuLabel: 'Appearance',
+    },
     loading: 'Loading portfolio',
     backToTop: 'Back to top',
     floatingCta: {
@@ -279,14 +284,15 @@ const portfolio = {
     },
     tabsLabel: 'Skill categories',
     marqueeLabel: 'Technologies I work with',
-    // `icon` is a TechIcon key; `color` is the brand colour used for the hover glow.
+    // `icon` is a TechIcon key; `color` is the brand colour used for the logo and hover glow.
+    // Leave `color` empty for monochrome logos (Next.js, Express) — they follow the text colour.
     categories: [
       {
         id: 'frontend',
         label: 'Frontend',
         items: [
           { name: 'React', icon: 'react', color: '#61DAFB', level: 'expert' },
-          { name: 'Next.js', icon: 'nextjs', color: '#FFFFFF', level: 'expert' },
+          { name: 'Next.js', icon: 'nextjs', color: '', level: 'expert' },
           { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E', level: 'expert' },
           { name: 'TypeScript', icon: 'typescript', color: '#3178C6', level: 'advanced' },
           { name: 'Tailwind CSS', icon: 'tailwind', color: '#06B6D4', level: 'advanced' },
@@ -301,7 +307,7 @@ const portfolio = {
         items: [
           { name: 'Node.js', icon: 'nodejs', color: '#5FA04E', level: 'expert' },
           { name: 'NestJS', icon: 'nestjs', color: '#E0234E', level: 'advanced' },
-          { name: 'Express', icon: 'express', color: '#FFFFFF', level: 'advanced' },
+          { name: 'Express', icon: 'express', color: '', level: 'advanced' },
           { name: 'REST APIs', icon: 'braces', color: '#818CF8', level: 'expert' },
           { name: 'Auth & RBAC', icon: 'shield', color: '#818CF8', level: 'advanced' },
           { name: 'Laravel / PHP', icon: 'laravel', color: '#FF2D20', level: 'intermediate' },

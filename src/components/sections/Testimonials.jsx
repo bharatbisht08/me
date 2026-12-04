@@ -57,7 +57,7 @@ function TestimonialCard({ item, ratingLabel, sampleLabel }) {
   return (
     <figure className="group relative flex flex-col rounded-card border border-border bg-bg-surface p-6 shadow-card transition-colors duration-300 hover:border-border-strong">
       <div className="mb-5 flex items-center justify-between gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-btn bg-accent/10 text-accent-hover ring-1 ring-inset ring-accent/25">
+        <span className="grid h-9 w-9 place-items-center rounded-btn bg-accent/10 text-accent-fg ring-1 ring-inset ring-accent/25">
           <Icon name="quote" size={16} />
         </span>
         <Stars rating={item.rating} label={interpolate(ratingLabel, { rating: item.rating ?? 5 })} />

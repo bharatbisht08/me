@@ -10,6 +10,15 @@ import { Container, Reveal, SectionHeading, Tabs, TechIcon, isBrandLogo } from '
 const LEVEL_RANK = { expert: 3, advanced: 2, intermediate: 1 };
 
 function brandVars(color) {
+  // Monochrome logos (no brand colour) follow the theme's text colour.
+  if (!color) {
+    return {
+      '--brand': 'rgb(var(--fg))',
+      '--brand-ring': 'rgb(var(--fg) / 0.35)',
+      '--brand-glow': 'rgb(var(--fg) / 0.16)',
+      '--brand-soft': 'rgb(var(--fg) / 0.06)',
+    };
+  }
   return {
     '--brand': color,
     '--brand-ring': hexToRgba(color, 0.45),
@@ -83,7 +92,7 @@ function Marquee({ items, label }) {
             <li
               key={`${item.name}-${i}`}
               aria-hidden={i >= items.length ? 'true' : undefined}
-              style={{ '--brand': item.color }}
+              style={{ '--brand': item.color || 'rgb(var(--fg))' }}
               className="group/item flex shrink-0 items-center gap-3 px-7 text-fg-muted transition-colors duration-200 hover:text-fg"
             >
               <TechIcon

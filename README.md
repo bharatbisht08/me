@@ -116,8 +116,27 @@ src/
   serve `index.html` for unknown paths (Netlify: `/* /index.html 200`; Vercel does this
   for SPAs; GitHub Pages: copy `index.html` to `404.html` after building).
 
-## Design tokens
+## Themes & design tokens
 
-Colours, fonts, radii and shadows are defined in [`tailwind.config.js`](tailwind.config.js).
-Two values differ slightly from the original spec for WCAG AA contrast: `fg.muted` is
-`#85858F`, and solid buttons use `accent.solid` (`#5558EE`) behind white text.
+**Light is the default theme.** Dark is used only when a visitor picks it with the toggle
+(saved in `localStorage` under `theme`). The system preference is deliberately ignored.
+
+- **Tokens** are CSS variables in [`src/index.css`](src/index.css): light values on `:root`, dark
+  values on `.dark`. [`tailwind.config.js`](tailwind.config.js) maps them to utilities as
+  `rgb(var(--token) / <alpha-value>)`, so classes like `bg-bg-surface` or `border-border/60`
+  work in both themes. To change a colour, edit the variable, not the components.
+- **Theme logic** lives in [`src/context/ThemeContext.jsx`](src/context/ThemeContext.jsx)
+  (`useTheme()` → `{ theme, toggleTheme }`). An inline script in `index.html` applies the
+  saved theme before anything renders, so there is no flash.
+- **"Light scatter" switch:** the new theme spreads from the toggle as an expanding circle
+  (View Transitions API), with golden rays when switching to light and a moonlight ripple
+  and stars when switching to dark (`ThemeBurst.jsx`). Browsers without View Transitions
+  use a clip-path overlay (`ThemeRevealFallback.jsx`). With `prefers-reduced-motion`, the
+  theme switches instantly.
+
+Some token values were chosen for WCAG AA contrast:
+- **`accent-fg`** is used for indigo text: `#4F46E5` in light and `#818CF8` in dark
+  (`#6366F1` is only 4.3:1 as text on light backgrounds).
+- **`success`** is `#15803D` in light, since `#22C55E` text on white is 2.2:1.
+- **`fg-muted`** is `#85858F` in dark.
+- **Solid buttons** use `accent-solid` behind white text.

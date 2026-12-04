@@ -1,36 +1,42 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 
+/** `rgb(var(--token) / <alpha-value>)` so opacity modifiers keep working. */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     container: false,
     extend: {
+      // Every colour is a CSS variable (RGB channels) defined in src/index.css:
+      // light values on :root, dark values on .dark — so all utilities, including
+      // opacity modifiers like bg-bg/70, work in both themes.
       colors: {
         bg: {
-          DEFAULT: '#0A0A0F', // main background
-          surface: '#111118', // cards / surfaces
-          raised: '#1A1A24', // raised / hover
+          DEFAULT: v('bg'), // page background
+          surface: v('surface'), // cards
+          raised: v('raised'), // raised / hover
         },
         border: {
-          DEFAULT: '#26263A',
-          strong: '#3A3A52', // brightened border for hover states
+          DEFAULT: v('border'),
+          strong: v('border-strong'),
         },
         fg: {
-          DEFAULT: '#F5F5F7', // primary text
-          secondary: '#A1A1AA',
-          // Spec value #71717A fails WCAG AA on our surfaces (3.6–4.1:1); this passes (4.7–5.4:1).
-          muted: '#85858F',
+          DEFAULT: v('fg'),
+          secondary: v('fg-secondary'),
+          muted: v('fg-muted'),
         },
         accent: {
-          DEFAULT: '#6366F1', // dots, borders, glows, focus rings
-          hover: '#818CF8', // accent text & links
-          // Solid fills behind white text: #6366F1 is 4.47:1 and #818CF8 2.98:1 — both below AA.
-          solid: '#5558EE', // 5.2:1 with white
-          'solid-hover': '#4B4EE4', // 5.9:1 with white
+          DEFAULT: v('accent'), // dots, borders, glows, focus rings
+          hover: v('accent-hover'), // graphic accents (bars, gradients)
+          fg: v('accent-fg'), // accent-coloured TEXT (AA on every surface)
+          solid: v('accent-solid'), // fills behind white text
+          'solid-hover': v('accent-solid-hover'),
         },
-        success: '#22C55E',
-        danger: '#F87171',
+        success: v('success'),
+        danger: v('danger'),
       },
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
@@ -45,11 +51,11 @@ export default {
         container: '1200px',
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(99,102,241,0.5), 0 8px 24px -6px rgba(99,102,241,0.55)',
-        'glow-lg': '0 0 0 1px rgba(129,140,248,0.6), 0 12px 32px -8px rgba(99,102,241,0.7)',
-        card: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.6)',
-        'card-hover':
-          '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 20px 40px -16px rgba(0,0,0,0.8)',
+        glow: 'var(--shadow-glow)',
+        'glow-lg': 'var(--shadow-glow-lg)',
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+        elevated: 'var(--shadow-elevated)',
       },
       letterSpacing: {
         tightest: '-0.04em',

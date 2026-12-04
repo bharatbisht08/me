@@ -135,7 +135,7 @@ function List({ items, icon }) {
     <ul className="space-y-2">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-fg-secondary">
-          <Icon name={icon} size={15} className="mt-[3px] shrink-0 text-accent-hover" />
+          <Icon name={icon} size={15} className="mt-[3px] shrink-0 text-accent-fg" />
           {item}
         </li>
       ))}
@@ -185,7 +185,7 @@ export default function ProjectModal({ project, open, onClose, labels }) {
                   .filter((m) => m.value)
                   .map((m) => (
                     <div key={m.label} className="flex items-center gap-3 rounded-card border border-border bg-bg/40 px-4 py-3">
-                      <Icon name={m.icon} size={16} className="shrink-0 text-accent-hover" />
+                      <Icon name={m.icon} size={16} className="shrink-0 text-accent-fg" />
                       <div className="min-w-0">
                         <dt className="text-xs text-fg-muted">{m.label}</dt>
                         <dd className="text-sm font-medium text-fg">{m.value}</dd>

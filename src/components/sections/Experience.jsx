@@ -62,7 +62,7 @@ function OrgLogo({ entry }) {
       {entry.logo ? (
         <img src={entry.logo} alt="" className="h-full w-full object-contain p-1.5" />
       ) : entry.icon ? (
-        <Icon name={entry.icon} size={18} className="text-accent-hover" />
+        <Icon name={entry.icon} size={18} className="text-accent-fg" />
       ) : (
         monogram(entry.org)
       )}
@@ -132,7 +132,7 @@ function TimelineEntry({ entry, currentLabel }) {
                 {...(entry.url && { href: entry.url, target: '_blank', rel: 'noopener noreferrer' })}
                 className={cn(
                   'mt-0.5 inline-flex items-center gap-1 text-sm text-fg-secondary',
-                  entry.url && 'transition-colors hover:text-accent-hover',
+                  entry.url && 'transition-colors hover:text-accent-fg',
                 )}
               >
                 {entry.org}

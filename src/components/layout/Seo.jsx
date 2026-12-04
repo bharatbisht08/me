@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import portfolio from '@/data/portfolio';
+import { useTheme } from '@/context/ThemeContext';
 import { buildSeo } from '@/utils/seo';
 
 /**
@@ -8,7 +9,8 @@ import { buildSeo } from '@/utils/seo';
  * The same tags are written into index.html at build time (vite.config.js).
  */
 export default function Seo({ overrides }) {
-  const seo = buildSeo(portfolio, overrides);
+  const { theme } = useTheme();
+  const seo = buildSeo(portfolio, overrides, theme);
 
   return (
     <Helmet>

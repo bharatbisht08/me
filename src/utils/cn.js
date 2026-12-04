@@ -9,7 +9,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       rounded: [{ rounded: ['card', 'btn'] }],
-      shadow: [{ shadow: ['glow', 'glow-lg', 'card', 'card-hover'] }],
+      shadow: [{ shadow: ['glow', 'glow-lg', 'card', 'card-hover', 'elevated'] }],
       'font-family': [{ font: ['sans', 'heading', 'mono'] }],
     },
   },

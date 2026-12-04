@@ -23,7 +23,7 @@ function DashboardMock() {
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex flex-col justify-center gap-[12%] rounded-md border border-fg/5 bg-fg/[0.03] px-[10%]">
               <div className={cn(bar, 'h-[10%] w-1/2')} />
-              <div className="h-[18%] w-3/4 rounded-full" style={{ background: i === 0 ? 'var(--c)' : 'rgba(245,245,247,0.18)' }} />
+              <div className="h-[18%] w-3/4 rounded-full" style={{ background: i === 0 ? 'var(--c)' : 'rgb(var(--fg) / 0.14)' }} />
             </div>
           ))}
         </div>
@@ -55,9 +55,9 @@ function FormMock() {
             <div key={i} className="flex flex-1 items-center gap-[6%]">
               <div
                 className="aspect-square w-[22%] rounded-full"
-                style={{ background: i < 2 ? 'var(--c)' : 'rgba(245,245,247,0.12)' }}
+                style={{ background: i < 2 ? 'var(--c)' : 'rgb(var(--fg) / 0.1)' }}
               />
-              <div className="h-[3px] flex-1 rounded-full" style={{ background: i < 1 ? 'var(--c)' : 'rgba(245,245,247,0.08)' }} />
+              <div className="h-[3px] flex-1 rounded-full" style={{ background: i < 1 ? 'var(--c)' : 'rgb(var(--fg) / 0.07)' }} />
             </div>
           ))}
         </div>
@@ -86,7 +86,7 @@ function ListMock() {
           <div key={i} className="flex items-center gap-[3%]">
             <div className="aspect-square w-[5%] rounded-full bg-fg/10" />
             <div className={cn(bar, 'h-[0.4rem]')} style={{ width: `${[38, 30, 42, 26, 34][i]}%` }} />
-            <div className="ml-auto h-[0.7rem] w-[12%] rounded-full" style={{ background: i % 2 ? 'rgba(245,245,247,0.08)' : 'var(--c-soft)' }} />
+            <div className="ml-auto h-[0.7rem] w-[12%] rounded-full" style={{ background: i % 2 ? 'rgb(var(--fg) / 0.07)' : 'var(--c-soft)' }} />
           </div>
         ))}
       </div>
@@ -101,12 +101,12 @@ export function MockScreen({ variant = 0, color = '#6366F1' }) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-full w-full overflow-hidden bg-[#0D0D14]"
+      className="relative h-full w-full overflow-hidden bg-bg-surface dark:bg-[#0D0D14]"
       style={{ '--c': color, '--c-soft': hexToRgba(color, 0.28) }}
     >
       <div
         className="absolute inset-0"
-        style={{ background: `radial-gradient(70% 60% at 70% 0%, ${hexToRgba(color, 0.16)}, transparent 70%)` }}
+        style={{ background: `radial-gradient(70% 60% at 70% 0%, ${hexToRgba(color, 0.12)}, transparent 70%)` }}
       />
       <div className="relative h-full">
         <Mock />
@@ -135,14 +135,14 @@ export default function ProjectVisual({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-card border border-border bg-bg-raised shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]',
+        'overflow-hidden rounded-card border border-border bg-bg-raised shadow-elevated',
         className,
       )}
     >
       <div className={cn('flex items-center gap-3 border-b border-border bg-bg/70', compact ? 'px-3 py-2' : 'px-4 py-2.5')}>
         <div className="flex gap-1.5" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <span key={i} className={cn('rounded-full bg-[#2E2E42]', compact ? 'h-2 w-2' : 'h-2.5 w-2.5')} />
+            <span key={i} className={cn('rounded-full bg-border-strong', compact ? 'h-2 w-2' : 'h-2.5 w-2.5')} />
           ))}
         </div>
         {project.url && (

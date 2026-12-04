@@ -33,7 +33,7 @@ export default function SectionHeading({
         <motion.p
           variants={fadeUp}
           custom={0}
-          className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-hover"
+          className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-fg"
         >
           <span className="text-fg-muted">//</span> {eyebrow}
         </motion.p>

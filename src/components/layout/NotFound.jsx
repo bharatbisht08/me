@@ -26,7 +26,7 @@ export default function NotFound() {
       <main id="main" className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="bg-grid mask-radial-fade absolute inset-0 opacity-70" />
-          <div className="absolute left-1/2 top-1/3 h-[420px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[120px]" />
+          <div className="absolute left-1/2 top-1/3 h-[420px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.08] blur-[120px] dark:bg-accent/20" />
         </div>
 
         <Container>

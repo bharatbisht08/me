@@ -30,7 +30,7 @@ export default function Hero() {
       {/* ---------- Background ---------- */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid mask-radial-fade absolute inset-0 opacity-70" />
-        <div className="absolute left-1/2 top-[-10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px] lg:left-[30%]" />
+        <div className="absolute left-1/2 top-[-10%] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-accent/[0.08] blur-[120px] dark:bg-accent/20 lg:left-[30%]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
       </div>
 

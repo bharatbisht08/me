@@ -63,7 +63,7 @@ export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix,
               <span
                 className={cn(
                   'relative font-mono text-[11px] transition-colors',
-                  active ? 'text-accent-hover' : 'text-fg-muted',
+                  active ? 'text-accent-fg' : 'text-fg-muted',
                 )}
               >
                 {tab.count}

@@ -2,7 +2,7 @@ import { cn } from '@/utils/cn';
 
 const variants = {
   default: 'border-border bg-bg-surface text-fg-secondary',
-  accent: 'border-accent/30 bg-accent/10 text-accent-hover',
+  accent: 'border-accent/30 bg-accent/10 text-accent-fg',
   success: 'border-success/30 bg-success/10 text-success',
   outline: 'border-border bg-transparent text-fg-secondary',
 };

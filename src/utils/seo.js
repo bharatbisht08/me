@@ -15,8 +15,9 @@ const absolute = (siteUrl, path) => {
   return siteUrl ? `${siteUrl.replace(/\/$/, '')}${path.startsWith('/') ? '' : '/'}${path}` : path;
 };
 
-export function buildSeo(portfolio, overrides = {}) {
+export function buildSeo(portfolio, overrides = {}, theme = 'light') {
   const meta = { ...portfolio.meta, ...overrides };
+  const themeColor = typeof meta.themeColor === 'object' ? meta.themeColor[theme] : meta.themeColor;
   const image = absolute(meta.siteUrl, meta.ogImage);
   const url = meta.siteUrl ? `${meta.siteUrl.replace(/\/$/, '')}/` : '';
 
@@ -24,7 +25,7 @@ export function buildSeo(portfolio, overrides = {}) {
     { name: 'description', content: meta.description },
     { name: 'keywords', content: (meta.keywords ?? []).join(', ') },
     { name: 'author', content: meta.author },
-    { name: 'theme-color', content: meta.themeColor },
+    { name: 'theme-color', content: themeColor },
     ...(meta.noindex ? [{ name: 'robots', content: 'noindex' }] : []),
 
     { property: 'og:type', content: 'website' },

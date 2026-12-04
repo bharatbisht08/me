@@ -11,5 +11,6 @@ export { default as RichText } from './RichText';
 export { default as SectionHeading } from './SectionHeading';
 export { default as SocialLinks } from './SocialLinks';
 export { default as Tabs } from './Tabs';
+export { default as ThemeToggle } from './ThemeToggle';
 export { default as TechIcon, techLogos, isBrandLogo } from './TechIcon';
 export { default as Toast } from './Toast';
