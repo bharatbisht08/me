@@ -1,0 +1,67 @@
+import defaultTheme from 'tailwindcss/defaultTheme';
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    container: false,
+    extend: {
+      colors: {
+        bg: {
+          DEFAULT: '#0A0A0F', // main background
+          surface: '#111118', // cards / surfaces
+          raised: '#1A1A24', // raised / hover
+        },
+        border: {
+          DEFAULT: '#26263A',
+          strong: '#3A3A52', // brightened border for hover states
+        },
+        fg: {
+          DEFAULT: '#F5F5F7', // primary text
+          secondary: '#A1A1AA',
+          muted: '#71717A',
+        },
+        accent: {
+          DEFAULT: '#6366F1',
+          hover: '#818CF8',
+        },
+        success: '#22C55E',
+      },
+      fontFamily: {
+        sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        heading: ['"Space Grotesk"', 'Inter', ...defaultTheme.fontFamily.sans],
+        mono: ['"JetBrains Mono"', ...defaultTheme.fontFamily.mono],
+      },
+      borderRadius: {
+        card: '12px',
+        btn: '8px',
+      },
+      maxWidth: {
+        container: '1200px',
+      },
+      boxShadow: {
+        glow: '0 0 0 1px rgba(99,102,241,0.5), 0 8px 24px -6px rgba(99,102,241,0.55)',
+        'glow-lg': '0 0 0 1px rgba(129,140,248,0.6), 0 12px 32px -8px rgba(99,102,241,0.7)',
+        card: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.6)',
+        'card-hover':
+          '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 20px 40px -16px rgba(0,0,0,0.8)',
+      },
+      letterSpacing: {
+        tightest: '-0.04em',
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+      keyframes: {
+        pulseDot: {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.4', transform: 'scale(1.8)' },
+        },
+      },
+      animation: {
+        'pulse-dot': 'pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+    },
+  },
+  plugins: [],
+};
