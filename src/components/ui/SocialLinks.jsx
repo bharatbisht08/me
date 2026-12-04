@@ -10,7 +10,7 @@ const sizes = {
 export default function SocialLinks({ links = [], size = 'sm', className, itemClassName }) {
   return (
     <ul className={cn('flex items-center gap-2', className)}>
-      {links.map((link) => {
+      {links.filter((link) => link.href).map((link) => {
         const external = /^https?:/.test(link.href);
         return (
           <li key={link.label}>

@@ -5,8 +5,9 @@
 /* ---------- Base ---------- */
 @layer base {
   html {
+    position: relative; /* lets Framer Motion measure scroll-linked offsets */
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* offset for fixed navbar */
+    scroll-padding-top: 4.5rem; /* = NAV_HEIGHT in utils/scroll.js */ /* offset for fixed navbar */
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
@@ -94,6 +95,20 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Hide scrollbars on horizontally scrollable strips (tabs on mobile) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fade the left/right edges of a horizontal strip (marquee) */
+  .mask-x-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
 }
 

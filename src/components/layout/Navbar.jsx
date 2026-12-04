@@ -34,8 +34,13 @@ export default function Navbar() {
 
   const go = (event, target) => {
     event.preventDefault();
+    if (!open) {
+      scrollToSection(target);
+      return;
+    }
+    // Close the menu first; scroll once the body scroll-lock has been released.
     setOpen(false);
-    scrollToSection(target);
+    requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(target)));
   };
 
   const glass = scrolled || open;
