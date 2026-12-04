@@ -111,7 +111,7 @@ function TrustedBy({ trustedBy }) {
                 ) : (
                   <span
                     className={cn(
-                      'font-heading text-lg font-semibold tracking-tight text-fg-muted/80 transition-colors duration-300 hover:text-fg md:text-xl',
+                      'font-heading text-lg font-semibold tracking-tight text-fg-muted transition-colors duration-300 hover:text-fg md:text-xl',
                     )}
                   >
                     {logo.name}

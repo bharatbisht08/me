@@ -10,6 +10,7 @@ export default function AnimatedCounter({
   prefix = '',
   suffix = '',
   duration = 1.6,
+  enabled = true,
   className,
 }) {
   const ref = useRef(null);
@@ -20,7 +21,7 @@ export default function AnimatedCounter({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || !inView) return undefined;
+    if (!node || !inView || !enabled) return undefined;
     if (reduceMotion) {
       node.textContent = format(value);
       return undefined;
@@ -34,7 +35,7 @@ export default function AnimatedCounter({
     });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, value, duration, reduceMotion]);
+  }, [inView, enabled, value, duration, reduceMotion]);
 
   return (
     <span className={className}>

@@ -7,7 +7,7 @@
 /** Height of the fixed navbar; scroll targets land just below it. */
 export const NAV_HEIGHT = 72;
 
-export const prefersReducedMotion = () =>
+const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

@@ -18,6 +18,7 @@ const EMAIL = 'bharatbsht08@gmail.com';
 const PHONE = '+91 93108 80966';
 const LOCATION = 'Delhi, India';
 const RESUME_URL = '/Bharat_Bisht_Resume.pdf';
+const WHATSAPP_NUMBER = '919310880966'; // international format, digits only
 
 const portfolio = {
   /* ------------------------------------------------------------------ */
@@ -27,7 +28,53 @@ const portfolio = {
     title: `${NAME} — Full-Stack Software Engineer`,
     description:
       'Full-stack software engineer with 5+ years building scalable, secure web applications in fintech and lending with React, Next.js, Node.js, NestJS and TypeScript.',
+    keywords: [
+      NAME,
+      'Full Stack Developer',
+      'React Developer',
+      'Next.js Developer',
+      'Node.js Developer',
+      'NestJS',
+      'TypeScript',
+      'Fintech Developer',
+      'Freelance Web Developer',
+      'Delhi',
+    ],
+    author: NAME,
     logoText: NAME,
+    // TODO: your deployed URL, e.g. 'https://bharatbisht.dev' (no trailing slash).
+    // Needed for absolute Open Graph image URLs and the canonical link.
+    siteUrl: '',
+    ogImage: '/og-image.png',
+    ogImageAlt: `${NAME} — Full-Stack Software Engineer`,
+    twitterHandle: '', // e.g. '@yourhandle'
+    locale: 'en_IN',
+    themeColor: '#0A0A0F',
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Global UI copy                                                      */
+  /* ------------------------------------------------------------------ */
+  ui: {
+    skipToContent: 'Skip to content',
+    loading: 'Loading portfolio',
+    backToTop: 'Back to top',
+    floatingCta: {
+      label: 'Hire Me',
+      ariaLabel: `Chat with ${NAME} on WhatsApp`,
+    },
+    toast: {
+      copied: 'Copied!',
+      copyFailed: 'Could not copy — please copy it manually.',
+    },
+  },
+
+  notFound: {
+    code: '404',
+    title: 'Page not found',
+    description: "The page you're looking for doesn't exist or has moved.",
+    cta: { label: 'Back to home', href: '/', icon: 'arrow-left' },
+    metaTitle: `Page not found — ${NAME}`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -37,11 +84,7 @@ const portfolio = {
     name: NAME,
     firstName: 'Bharat',
     initials: 'BB',
-    role: 'Full-Stack Software Engineer',
-    tagline:
-      'Full-stack JavaScript developer building scalable, high-performance web applications for fintech and lending.',
     location: LOCATION,
-    timezone: 'IST (UTC+5:30)',
     email: EMAIL,
     phone: PHONE,
     resumeUrl: RESUME_URL,
@@ -65,7 +108,6 @@ const portfolio = {
     label: 'Available for freelance & full-time work',
     shortLabel: 'Open to work',
     unavailableLabel: 'Currently booked',
-    note: 'Open to full-time roles and freelance projects.',
   },
 
   /* ------------------------------------------------------------------ */
@@ -181,8 +223,8 @@ const portfolio = {
     contact: {
       index: '07',
       label: 'Contact',
-      title: "Let's build something great.",
-      subtitle: 'Have a project or role in mind? I usually reply within a day.',
+      title: "Let's Work Together",
+      subtitle: 'Have a project or job opportunity? I usually reply within 24 hours.',
     },
   },
 
@@ -771,24 +813,78 @@ const portfolio = {
   /* Contact                                                             */
   /* ------------------------------------------------------------------ */
   contact: {
-    heading: 'Get in touch',
-    description:
-      'Whether you have a role, a project in mind, or just want to say hi — my inbox is always open.',
-    email: EMAIL,
-    phone: PHONE,
-    location: LOCATION,
-    responseTime: 'Usually replies within 24 hours',
+    whatsapp: {
+      number: WHATSAPP_NUMBER,
+      message: `Hi ${NAME.split(' ')[0]}, I found your portfolio and would like to discuss a project.`,
+    },
+    copyLabel: 'Copy {label}',
+    // `copy` = value placed on the clipboard; `href` is optional.
+    cards: [
+      { id: 'email', label: 'Email', value: EMAIL, copy: EMAIL, href: `mailto:${EMAIL}`, icon: 'mail' },
+      {
+        id: 'phone',
+        label: 'Phone / WhatsApp',
+        value: PHONE,
+        copy: PHONE.replace(/\s/g, ''),
+        href: `https://wa.me/${WHATSAPP_NUMBER}`,
+        icon: 'phone',
+      },
+      { id: 'location', label: 'Location', value: LOCATION, copy: LOCATION, href: '', icon: 'map-pin' },
+      { id: 'timezone', label: 'Timezone', value: 'IST (UTC+5:30)', copy: 'IST (UTC+5:30)', href: '', icon: 'globe' },
+    ],
+    socialTitle: 'Find me online',
+    availabilityCard: {
+      title: 'Currently available for new projects',
+      unavailableTitle: 'Currently not taking new projects',
+      note: 'Open to freelance projects, contracts and full-time roles.',
+    },
     form: {
-      nameLabel: 'Name',
-      namePlaceholder: 'Your name',
-      emailLabel: 'Email',
-      emailPlaceholder: 'you@company.com',
-      messageLabel: 'Message',
-      messagePlaceholder: 'Tell me a little about your project...',
-      submitLabel: 'Send message',
-      sendingLabel: 'Sending...',
-      successMessage: "Thanks! Your message has been sent. I'll be in touch soon.",
-      errorMessage: 'Something went wrong. Please try again or email me directly.',
+      title: 'Send a message',
+      subtitle: 'Tell me a bit about what you need — I reply within 24 hours.',
+      optional: 'Optional',
+      fields: {
+        name: { label: 'Name', placeholder: 'Your name' },
+        email: { label: 'Email', placeholder: 'you@company.com' },
+        company: { label: 'Company', placeholder: 'Company or organisation' },
+        interest: {
+          label: "I'm interested in",
+          options: ['Freelance Project', 'Full-time Job', 'Contract', 'Consultation', 'Other'],
+        },
+        budget: {
+          label: 'Budget range',
+          placeholder: 'Select a range',
+          options: ['Under $1,000', '$1,000 – $5,000', '$5,000 – $10,000', '$10,000+', 'Not sure yet'],
+        },
+        timeline: {
+          label: 'Project timeline',
+          placeholder: 'Select a timeline',
+          options: ['As soon as possible', 'Within 1 month', '1–3 months', '3+ months', 'Flexible'],
+        },
+        message: {
+          label: 'Message',
+          placeholder: 'Tell me about your project or the role…',
+          minLength: 20,
+          maxLength: 1000,
+        },
+      },
+      errors: {
+        required: '{field} is required.',
+        email: 'Please enter a valid email address.',
+        minLength: 'Please write at least {min} characters.',
+        maxLength: 'Please keep it under {max} characters.',
+        interest: 'Please choose what you are interested in.',
+        select: 'Please select an option.',
+      },
+      counter: '{count} / {max}',
+      submit: 'Send Message',
+      sending: 'Sending…',
+      privacy: 'Your details are only used to reply to you — never shared.',
+      success: {
+        title: 'Thank you!',
+        message: "I'll get back to you soon.",
+        again: 'Send another message',
+      },
+      failure: 'Something went wrong. Please try again or email me directly.',
     },
   },
 

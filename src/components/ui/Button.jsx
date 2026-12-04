@@ -4,19 +4,20 @@ import { scrollToSection } from '@/utils/scroll';
 import Icon from './Icon';
 
 const base =
-  'group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap ' +
+  'touch-target group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap ' +
   'rounded-btn font-medium transition-all duration-200 ease-out-expo ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg ' +
   'disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
 
 const variants = {
+  // accent-solid keeps white text above WCAG AA (see tailwind.config.js).
   primary:
-    'bg-accent text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset] ' +
-    'hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-glow active:translate-y-0',
+    'bg-accent-solid text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset] ' +
+    'hover:-translate-y-0.5 hover:bg-accent-solid-hover hover:shadow-glow active:translate-y-0 active:shadow-none',
   secondary:
     'border border-border bg-bg-surface/60 text-fg ' +
-    'hover:-translate-y-0.5 hover:border-border-strong hover:bg-bg-raised active:translate-y-0',
-  ghost: 'text-fg-secondary hover:bg-bg-raised hover:text-fg',
+    'hover:-translate-y-0.5 hover:border-border-strong hover:bg-bg-raised active:translate-y-0 active:bg-bg-surface',
+  ghost: 'text-fg-secondary hover:bg-bg-raised hover:text-fg active:bg-bg-surface',
 };
 
 const sizes = {
@@ -34,6 +35,7 @@ const iconSizes = { sm: 14, md: 16, lg: 18 };
  * to a section when `scrollTo` is set (e.g. scrollTo="contact").
  *
  * Icons can be a registry name ("arrow-right") or a component.
+ * `loading` shows a spinner, disables the button and sets aria-busy.
  */
 const Button = forwardRef(function Button(
   {
@@ -48,11 +50,13 @@ const Button = forwardRef(function Button(
     children,
     onClick,
     type,
+    loading = false,
+    disabled,
     ...props
   },
   ref,
 ) {
-  const classes = cn(base, variants[variant], sizes[size], className);
+  const classes = cn(base, variants[variant], sizes[size], loading && 'disabled:opacity-100', className);
   const iconSize = iconSizes[size];
 
   const renderIcon = (icon, position) => {
@@ -72,7 +76,11 @@ const Button = forwardRef(function Button(
 
   const content = (
     <>
-      {renderIcon(leftIcon, 'left')}
+      {loading ? (
+        <Icon name="loader" size={iconSize} className="shrink-0 animate-spin" />
+      ) : (
+        renderIcon(leftIcon, 'left')
+      )}
       {children}
       {renderIcon(rightIcon, 'right')}
     </>
@@ -102,7 +110,15 @@ const Button = forwardRef(function Button(
   }
 
   return (
-    <button ref={ref} type={type ?? 'button'} className={classes} onClick={onClick} {...props}>
+    <button
+      ref={ref}
+      type={type ?? 'button'}
+      className={classes}
+      onClick={onClick}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
       {content}
     </button>
   );

@@ -107,7 +107,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? navigation.closeMenuLabel : navigation.openMenuLabel}
-              className="grid h-8 w-8 place-items-center rounded-btn border border-border text-fg-secondary transition-colors hover:bg-bg-raised hover:text-fg lg:hidden"
+              className="touch-target grid h-9 w-9 place-items-center rounded-btn border border-border text-fg-secondary transition-colors hover:bg-bg-raised hover:text-fg active:bg-bg-surface lg:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span

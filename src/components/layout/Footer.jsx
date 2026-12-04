@@ -84,7 +84,7 @@ export default function Footer() {
               <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
                 {footer.quickLinksTitle}
               </p>
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+              <ul className="grid grid-cols-2 gap-x-6 sm:gap-y-2.5">
                 {navigation.links.map((link) => (
                   <li key={link.target}>
                     <a
@@ -93,7 +93,7 @@ export default function Footer() {
                         e.preventDefault();
                         scrollToSection(link.target);
                       }}
-                      className="text-sm text-fg-secondary transition-colors hover:text-fg"
+                      className="inline-flex min-h-11 min-w-11 items-center text-sm text-fg-secondary transition-colors hover:text-fg sm:min-h-0 sm:min-w-0"
                     >
                       {link.label}
                     </a>
@@ -121,7 +121,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-2 self-start rounded-btn border border-border px-3 py-2 text-sm text-fg-secondary transition-all duration-200 hover:border-accent/50 hover:text-fg sm:self-auto"
+              className="group inline-flex min-h-11 items-center gap-2 self-start rounded-btn border border-border px-3 py-2 text-sm sm:min-h-0 text-fg-secondary transition-all duration-200 hover:border-accent/50 hover:text-fg sm:self-auto"
             >
               {footer.backToTop}
               <Icon

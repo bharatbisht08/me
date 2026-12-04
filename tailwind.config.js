@@ -19,13 +19,18 @@ export default {
         fg: {
           DEFAULT: '#F5F5F7', // primary text
           secondary: '#A1A1AA',
-          muted: '#71717A',
+          // Spec value #71717A fails WCAG AA on our surfaces (3.6–4.1:1); this passes (4.7–5.4:1).
+          muted: '#85858F',
         },
         accent: {
-          DEFAULT: '#6366F1',
-          hover: '#818CF8',
+          DEFAULT: '#6366F1', // dots, borders, glows, focus rings
+          hover: '#818CF8', // accent text & links
+          // Solid fills behind white text: #6366F1 is 4.47:1 and #818CF8 2.98:1 — both below AA.
+          solid: '#5558EE', // 5.2:1 with white
+          'solid-hover': '#4B4EE4', // 5.9:1 with white
         },
         success: '#22C55E',
+        danger: '#F87171',
       },
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],

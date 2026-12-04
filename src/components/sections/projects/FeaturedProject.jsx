@@ -44,7 +44,7 @@ const FeaturedProject = forwardRef(function FeaturedProject(
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-6 rounded-[32px] opacity-60 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute -inset-2 rounded-[32px] opacity-60 blur-3xl sm:-inset-6 transition-opacity duration-500 group-hover:opacity-100"
           style={{ background: hexToRgba(project.color, 0.14) }}
         />
         <ProjectVisual

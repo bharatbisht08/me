@@ -28,7 +28,7 @@
   }
 
   ::selection {
-    background-color: #6366f1;
+    background-color: #5558ee;
     color: #ffffff;
   }
 
@@ -65,6 +65,28 @@
 
 /* ---------- Components ---------- */
 @layer components {
+  /* Keyboard "skip to content" link — visible only when focused */
+  .skip-link {
+    @apply fixed left-4 top-3 z-[100] -translate-y-20 rounded-btn bg-accent-solid px-4 py-2 text-sm font-medium text-white transition-transform focus-visible:translate-y-0;
+  }
+
+  /*
+   * Expands the tap area of small controls to at least 44×44px without
+   * changing their visual size (WCAG 2.5.5 / Apple HIG).
+   */
+  .touch-target {
+    position: relative;
+  }
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
   /* Vertical rhythm for page sections */
   .section {
     @apply py-16 md:py-24;

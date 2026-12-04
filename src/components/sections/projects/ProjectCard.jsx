@@ -10,7 +10,7 @@ function IconLink({ href, label, icon }) {
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="relative z-10 grid h-8 w-8 place-items-center rounded-btn text-fg-muted transition-colors hover:bg-bg-raised hover:text-fg"
+      className="relative z-10 grid h-11 w-11 place-items-center rounded-btn sm:h-8 sm:w-8 text-fg-muted transition-colors hover:bg-bg-raised hover:text-fg"
     >
       <Icon name={icon} size={16} />
     </a>
@@ -48,7 +48,7 @@ export default function ProjectCard({ project, index, labels, onOpen }) {
               {project.title}
             </button>
           </h3>
-          <div className="-mr-2 -mt-1 flex shrink-0">
+          <div className="-mr-3 -mt-2.5 flex shrink-0 sm:-mr-2 sm:-mt-1">
             <IconLink href={project.repoUrl} label={labels.repo} icon="github" />
             <IconLink href={project.liveUrl} label={labels.live} icon="arrow-up-right" />
           </div>

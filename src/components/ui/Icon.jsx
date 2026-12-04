@@ -1,5 +1,7 @@
+import { SiWhatsapp } from 'react-icons/si';
 import {
   Activity,
+  ArrowLeft,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
@@ -15,17 +17,20 @@ import {
   Clock,
   Cloud,
   Code2,
+  Copy,
   CreditCard,
   Download,
   ExternalLink,
   FileText,
   Gauge,
   GitPullRequest,
+  Globe,
   GraduationCap,
   Languages,
   Laptop,
   Layers,
   LayoutTemplate,
+  Loader2,
   Mail,
   MapPin,
   Menu,
@@ -95,8 +100,10 @@ export const icons = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   x: XBrandIcon,
+  whatsapp: SiWhatsapp,
   // ui
   activity: Activity,
+  'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
   'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
@@ -113,17 +120,20 @@ export const icons = {
   close: X,
   cloud: Cloud,
   code: Code2,
+  copy: Copy,
   'credit-card': CreditCard,
   download: Download,
   external: ExternalLink,
   file: FileText,
   gauge: Gauge,
   'git-pull-request': GitPullRequest,
+  globe: Globe,
   'graduation-cap': GraduationCap,
   languages: Languages,
   laptop: Laptop,
   layers: Layers,
   layout: LayoutTemplate,
+  loader: Loader2,
   mail: Mail,
   'map-pin': MapPin,
   menu: Menu,
@@ -154,9 +164,6 @@ export const icons = {
  */
 export default function Icon({ name, as, size = 18, strokeWidth = 1.75, ...props }) {
   const Component = as ?? icons[name];
-  if (!Component) {
-    if (import.meta.env.DEV && name) console.warn(`[Icon] Unknown icon "${name}"`);
-    return null;
-  }
+  if (!Component) return null;
   return <Component size={size} strokeWidth={strokeWidth} aria-hidden="true" {...props} />;
 }

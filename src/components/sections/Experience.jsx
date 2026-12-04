@@ -74,7 +74,7 @@ function DateMeta({ entry, className }) {
   return (
     <span className={cn('font-mono text-xs text-fg-muted', className)}>
       {entry.range}
-      {entry.duration && <span className="text-fg-muted/70"> · {entry.duration}</span>}
+      {entry.duration && <span> · {entry.duration}</span>}
     </span>
   );
 }

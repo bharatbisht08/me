@@ -47,7 +47,7 @@ export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix,
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-btn px-2.5 py-2 text-[13px] font-medium sm:gap-2 sm:px-3.5 sm:text-sm transition-colors duration-200 focus-visible:ring-offset-bg-surface',
+              'relative flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-btn px-2.5 py-2 text-[13px] font-medium sm:min-h-0 sm:gap-2 sm:px-3.5 sm:text-sm transition-colors duration-200 focus-visible:ring-offset-bg-surface',
               active ? 'text-fg' : 'text-fg-muted hover:text-fg-secondary',
             )}
           >
@@ -63,7 +63,7 @@ export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix,
               <span
                 className={cn(
                   'relative font-mono text-[11px] transition-colors',
-                  active ? 'text-accent-hover' : 'text-fg-muted/70',
+                  active ? 'text-accent-hover' : 'text-fg-muted',
                 )}
               >
                 {tab.count}

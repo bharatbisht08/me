@@ -20,7 +20,7 @@ export default function SocialLinks({ links = [], size = 'sm', className, itemCl
               title={link.label}
               {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
               className={cn(
-                'grid place-items-center rounded-btn border border-border bg-bg-surface/40 text-fg-secondary',
+                'touch-target grid place-items-center rounded-btn border border-border bg-bg-surface/40 text-fg-secondary',
                 'transition-all duration-200 ease-out-expo hover:-translate-y-0.5 hover:border-border-strong hover:bg-bg-raised hover:text-fg',
                 sizes[size].box,
                 itemClassName,

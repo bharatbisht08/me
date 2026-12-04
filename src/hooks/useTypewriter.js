@@ -7,7 +7,7 @@ import { useReducedMotion } from 'framer-motion';
  */
 export default function useTypewriter(
   words = [],
-  { typeSpeed = 70, deleteSpeed = 40, pause = 1800, startDelay = 600 } = {},
+  { typeSpeed = 70, deleteSpeed = 40, pause = 1800, startDelay = 600, enabled = true } = {},
 ) {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -17,7 +17,7 @@ export default function useTypewriter(
   const word = words[index % Math.max(words.length, 1)] ?? '';
 
   useEffect(() => {
-    if (reduceMotion || !words.length) return undefined;
+    if (reduceMotion || !enabled || !words.length) return undefined;
 
     let timeout;
     if (phase === 'waiting') {
@@ -38,7 +38,7 @@ export default function useTypewriter(
       }
     }
     return () => clearTimeout(timeout);
-  }, [reduceMotion, words, word, text, phase, typeSpeed, deleteSpeed, pause, startDelay]);
+  }, [reduceMotion, enabled, words, word, text, phase, typeSpeed, deleteSpeed, pause, startDelay]);
 
   return reduceMotion ? words[0] ?? '' : text;
 }

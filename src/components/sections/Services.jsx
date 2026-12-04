@@ -38,7 +38,7 @@ function ServiceCard({ service, labels, quoteTarget }) {
             e.preventDefault();
             scrollToSection(quoteTarget);
           }}
-          className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-accent-hover transition-colors hover:text-fg"
+          className="group/link -my-3 inline-flex items-center gap-1.5 py-3 text-sm font-medium text-accent-hover transition-colors hover:text-fg"
         >
           {labels.quote}
           <Icon name="arrow-right" size={14} className="transition-transform duration-200 group-hover/link:translate-x-0.5" />

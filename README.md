@@ -1,0 +1,123 @@
+# Bharat Bisht — Developer Portfolio
+
+A one-page developer portfolio built with **React 18, Vite, Tailwind CSS 3 and Framer Motion**.
+Dark, fast and accessible, and every piece of text comes from one data file.
+
+## Quick start
+
+Requires Node.js 18+.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve the production build locally
+```
+
+## Editing content
+
+**All text, links and settings live in [`src/data/portfolio.js`](src/data/portfolio.js).**
+Components never hardcode copy, so you don't need to touch any component to update the site.
+
+| What you want to change              | Key in `portfolio.js`                        |
+| ------------------------------------ | -------------------------------------------- |
+| Name, email, phone, socials, photo   | `personal` (+ constants at the top)          |
+| "Available for work" badge           | `availability.isAvailable`                   |
+| Hero headline, typed roles, buttons  | `hero`                                       |
+| Hero numbers                         | `stats`                                      |
+| Section titles / subtitles           | `sections`                                   |
+| About text, quick facts, values      | `about`                                      |
+| Skills, levels, categories           | `skills`                                     |
+| Work history & education             | `experience`                                 |
+| Projects, filters, modal labels      | `projects`                                   |
+| Services, process, trust points      | `services`                                   |
+| Testimonials, "companies" row        | `testimonials`                               |
+| Contact cards, form labels, errors   | `contact`                                    |
+| SEO title, description, OG image     | `meta`                                       |
+| Footer, 404 page, misc. UI labels    | `footer`, `notFound`, `ui`                   |
+
+### Conventions
+
+- **Highlight text:** wrap words in `**double asterisks**`, e.g. `"Cut load time by **40%**"`.
+- **Icons** are referenced by name (`'mail'`, `'github'`, …). UI icons are registered in
+  `src/components/ui/Icon.jsx`; tech logos in `src/components/ui/TechIcon.jsx`.
+- **Dates** in `experience` use `'YYYY-MM'` (or `'YYYY'`). `end: null` means "Present",
+  and durations are calculated automatically.
+- **Empty values hide UI.** A social link with `href: ''` isn't shown, a company without
+  `url` isn't linked, and a service without `price` shows "Get a quote".
+
+### Sample content (important)
+
+Items marked `sample: true` (currently all **projects** and **testimonials**) are visible in
+`npm run dev` with a "Sample" badge, but are **automatically removed from production
+builds**. A section with nothing real in it hides itself. Replace them with real entries
+and delete `sample: true` before deploying.
+
+### Images
+
+Put images in `public/` and reference them from the data file with a leading slash
+(e.g. `avatar: '/bharat.webp'`). Use **WebP**; all images are lazy-loaded.
+
+- Profile photo: `personal.avatar` (4:5 portrait, ~800×1000).
+- Project screenshots: `projects.items[].image` and `gallery` (16:10, ~1600×1000).
+  Without them, a generated app mockup is shown.
+- Social share image: `public/og-image.png` (1200×630). A generated placeholder is included.
+
+## Connecting the contact form
+
+The form is UI-only for now. Submission goes through a single function:
+
+**[`src/services/contactService.js`](src/services/contactService.js) → `sendContactMessage(payload)`**
+
+It currently waits 1.5 s and resolves. Replace its body with a real request. It must
+**resolve on success** and **throw on failure**; the form already handles both states.
+
+```js
+export async function sendContactMessage(payload) {
+  const res = await fetch(import.meta.env.VITE_CONTACT_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Contact request failed: ${res.status}`);
+  return res.json();
+}
+```
+
+`payload` = `{ name, email, company, interest, budget, timeline, message }`.
+Works with your own API, a serverless function, Formspree, Web3Forms, EmailJS, etc.
+Put secrets/URLs in `.env.local` (git-ignored) as `VITE_…` variables.
+
+## Project structure
+
+```
+src/
+  components/
+    ui/          Reusable primitives (Button, Badge, Card, Tabs, Modal, form fields…)
+    layout/      Navbar, Footer, SEO, intro loader, scroll progress, floating actions, 404
+    sections/    Hero, About, Skills, Experience, Projects, Services, Testimonials, Contact
+  data/          portfolio.js — all content
+  hooks/         useActiveSection, useFocusTrap, useTypewriter, …
+  services/      contactService.js — form submission (connect your API here)
+  utils/         class merging, scrolling, SEO tag builder, dates, clipboard…
+```
+
+## Built-in quality features
+
+- **SEO:** title, description, keywords, Open Graph, Twitter card, canonical and JSON-LD
+  are generated from `meta`, written into `index.html` at build time (so link previews work
+  without JavaScript) and kept in sync at runtime by `react-helmet-async`.
+- **Accessibility:** semantic landmarks, a single `h1`, skip link, visible focus rings,
+  labelled form fields with inline errors, focus-trapped modal, 44px touch targets on mobile,
+  WCAG AA colour contrast, `prefers-reduced-motion` respected everywhere.
+- **Performance:** below-the-fold sections are code-split with `React.lazy`, images are
+  lazy-loaded, and animations use transform/opacity only.
+- **404:** any path other than `/` renders the custom 404 page. Configure your host to
+  serve `index.html` for unknown paths (Netlify: `/* /index.html 200`; Vercel does this
+  for SPAs; GitHub Pages: copy `index.html` to `404.html` after building).
+
+## Design tokens
+
+Colours, fonts, radii and shadows are defined in [`tailwind.config.js`](tailwind.config.js).
+Two values differ slightly from the original spec for WCAG AA contrast: `fg.muted` is
+`#85858F`, and solid buttons use `accent.solid` (`#5558EE`) behind white text.

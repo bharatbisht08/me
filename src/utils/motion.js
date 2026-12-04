@@ -17,8 +17,3 @@ export const fadeUp = {
     transition: { duration: 0.7, ease: EASE_OUT_EXPO, delay: i * 0.08 },
   }),
 };
-
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.8, ease: EASE_OUT_EXPO } },
-};

@@ -2,13 +2,17 @@ import { motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
 import { fadeUp, stagger } from '@/utils/motion';
 import { scrollToSection } from '@/utils/scroll';
+import useIntro from '@/hooks/useIntro';
 import useTypewriter from '@/hooks/useTypewriter';
 import { AnimatedCounter, Badge, Button, Container, SocialLinks } from '@/components/ui';
 import HeroCodeCard from './HeroCodeCard';
 
 export default function Hero() {
   const { personal, availability, hero, stats } = portfolio;
-  const typed = useTypewriter(hero.roles);
+  // Hold the entrance animations until the intro screen has gone.
+  const ready = useIntro();
+  const play = ready ? 'visible' : 'hidden';
+  const typed = useTypewriter(hero.roles, { enabled: ready });
   // Reserve space for the longest role so the layout never jumps while typing.
   const longestRole = hero.roles.reduce((a, b) => (b.length > a.length ? b : a), '');
 
@@ -34,7 +38,7 @@ export default function Hero() {
       <Container className="flex flex-1 flex-col justify-center py-12 md:py-16 lg:py-10">
         <div className="grid items-center gap-16 lg:grid-cols-[1.2fr_1fr] xl:gap-20">
           {/* Left column */}
-          <motion.div initial="hidden" animate="visible" variants={stagger(0.09, 0.1)}>
+          <motion.div initial="hidden" animate={play} variants={stagger(0.09, 0.1)}>
             <motion.div variants={fadeUp}>
               <Badge
                 variant={availability.isAvailable ? 'success' : 'default'}
@@ -102,22 +106,22 @@ export default function Hero() {
           {/* Right column (desktop) */}
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
             transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="hidden lg:block"
           >
-            <HeroCodeCard
+            {ready && <HeroCodeCard
               card={hero.codeCard}
               tags={hero.floatingTags}
               statusLabel={availability.shortLabel}
-            />
+            />}
           </motion.div>
         </div>
 
         {/* ---------- Stats ---------- */}
         <motion.dl
           initial="hidden"
-          animate="visible"
+          animate={play}
           variants={stagger(0.08, 0.6)}
           className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-4 lg:mt-14"
         >
@@ -129,7 +133,12 @@ export default function Hero() {
             >
               <dt className="order-2 text-xs text-fg-muted sm:text-sm">{stat.label}</dt>
               <dd className="order-1 font-heading text-3xl font-semibold tracking-tight tabular-nums text-fg md:text-4xl">
-                <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+                <AnimatedCounter
+                  value={stat.value}
+                  prefix={stat.prefix}
+                  suffix={stat.suffix}
+                  enabled={ready}
+                />
               </dd>
             </motion.div>
           ))}
@@ -141,7 +150,7 @@ export default function Hero() {
         type="button"
         onClick={scrollDown}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={ready ? { opacity: 1 } : undefined}
         transition={{ delay: 1.4, duration: 0.8 }}
         className="group mx-auto mb-5 hidden flex-col items-center gap-2 rounded-btn text-fg-muted transition-colors hover:text-fg-secondary md:flex"
       >

@@ -1,34 +1,46 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks which section (by element id) is currently in view.
- * Sections that don't exist in the DOM are simply ignored.
+ * Returns the id of the section currently under the upper-middle of the
+ * viewport. Scroll-based (rather than IntersectionObserver on mount) so it
+ * also tracks sections that mount later, e.g. lazy-loaded ones.
  */
-export default function useActiveSection(ids = []) {
+export default function useActiveSection(ids = [], { line = 0.4 } = {}) {
   const [active, setActive] = useState(null);
   const key = ids.join('|');
 
   useEffect(() => {
-    const elements = key
-      .split('|')
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    if (!elements.length) return undefined;
+    const targets = key.split('|').filter(Boolean);
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      // A band in the upper-middle of the viewport decides the active section.
-      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.25, 0.5, 1] },
-    );
+    const update = () => {
+      frame = 0;
+      const y = window.innerHeight * line;
+      let current = null;
+      for (const id of targets) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top <= y && bottom > y) {
+          current = id;
+          break;
+        }
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [key]);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [key, line]);
 
   return active;
 }

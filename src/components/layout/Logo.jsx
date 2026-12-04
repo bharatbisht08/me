@@ -16,7 +16,7 @@ export default function Logo({ className, onClick }) {
         scrollToTop();
       }}
       className={cn(
-        'group inline-flex items-baseline rounded-btn font-heading text-lg font-semibold tracking-tight text-fg',
+        'touch-target group inline-flex items-baseline rounded-btn font-heading text-lg font-semibold tracking-tight text-fg',
         className,
       )}
     >
