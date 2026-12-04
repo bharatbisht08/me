@@ -125,6 +125,7 @@ const portfolio = {
       { label: 'Experience', target: 'experience' },
       { label: 'Projects', target: 'projects' },
       { label: 'Services', target: 'services' },
+      { label: 'Pricing', to: '/pricing' }, // a separate page
       { label: 'Contact', target: 'contact' },
     ],
     cta: { label: 'Hire Me', target: 'contact' },
@@ -698,10 +699,12 @@ const portfolio = {
       deliverables: 'What you get',
     },
     quoteTarget: 'contact',
-    // `price` is optional, e.g. '$500'. Empty → shows the "Get a quote" link.
+    // Prices come from src/data/pricing.js via `pricingCategory` (cheapest plan) or
+    // `pricingAddon`. `price` is a manual fallback. No price → just "Get a quote".
     items: [
       {
         title: 'Web App Development',
+        pricingCategory: 'react-nextjs', // price shown from src/data/pricing.js
         icon: 'code',
         description: 'Fast, secure web applications built with React and Next.js — from MVP to production.',
         deliverables: ['Responsive, SEO-friendly build', 'Auth, roles and dashboards', 'Deployed on AWS or Vercel'],
@@ -709,6 +712,7 @@ const portfolio = {
       },
       {
         title: 'Frontend Development',
+        pricingCategory: 'static', // price shown from src/data/pricing.js
         icon: 'monitor',
         description: 'Pixel-accurate interfaces from your designs, optimised for speed and every screen size.',
         deliverables: ['Reusable component library', 'Code splitting & lazy loading', 'Cross-browser testing'],
@@ -716,6 +720,7 @@ const portfolio = {
       },
       {
         title: 'Full Stack Development',
+        pricingCategory: 'full-stack', // price shown from src/data/pricing.js
         icon: 'layers',
         description: 'One engineer for frontend, backend, database and deployment — fewer handoffs, faster delivery.',
         deliverables: ['React + Node.js / NestJS', 'MySQL or MongoDB design', 'CI/CD pipeline'],
@@ -730,6 +735,7 @@ const portfolio = {
       },
       {
         title: 'WordPress Websites',
+        pricingCategory: 'wordpress', // price shown from src/data/pricing.js
         icon: 'globe',
         description: 'Fast, easy-to-edit WordPress sites for businesses — company, marketing and service websites.',
         deliverables: ['Custom theme or Elementor build', 'Pages you can edit yourself', 'SEO-ready & responsive'],
@@ -744,6 +750,7 @@ const portfolio = {
       },
       {
         title: 'Maintenance & Bug Fixes',
+        pricingAddon: 'maintenance', // price shown from src/data/pricing.js
         icon: 'wrench',
         description: 'Keep your app healthy — fixes, performance tuning, upgrades and production support.',
         deliverables: ['Bug triage & fixes', 'Performance optimisation', 'Dependency upgrades'],
@@ -866,7 +873,12 @@ const portfolio = {
       fields: {
         name: { label: 'Name', placeholder: 'Your name' },
         email: { label: 'Email', placeholder: 'you@company.com' },
+        phone: { label: 'Phone / WhatsApp', placeholder: '98765 43210', prefix: '+91' },
         company: { label: 'Company', placeholder: 'Company or organisation' },
+        // Service / plan / add-on options come from src/data/pricing.js.
+        service: { label: 'Service', placeholder: 'Select a service' },
+        plan: { label: 'Plan', placeholder: 'Select a plan' },
+        addons: { label: 'Add-ons', optional: 'Optional', free: 'Free' },
         interest: {
           label: "I'm interested in",
           options: ['Freelance Project', 'Full-time Job', 'Contract', 'Consultation', 'Other'],
@@ -891,12 +903,23 @@ const portfolio = {
       errors: {
         required: '{field} is required.',
         email: 'Please enter a valid email address.',
+        phone: 'Please enter a valid 10-digit Indian mobile number.',
         minLength: 'Please write at least {min} characters.',
         maxLength: 'Please keep it under {max} characters.',
         interest: 'Please choose what you are interested in.',
         select: 'Please select an option.',
       },
       counter: '{count} / {max}',
+      summary: {
+        title: 'Selected plan summary',
+        service: 'Service',
+        plan: 'Plan',
+        addons: 'Add-ons',
+        none: 'None',
+        total: 'Estimated total (development)',
+        change: 'Change plan',
+        note: 'Development cost only — domain, hosting and other third-party costs are paid directly at actual cost. Final quote confirmed after a quick call.',
+      },
       submit: 'Send Message',
       sending: 'Sending…',
       privacy: 'Your details are only used to reply to you — never shared.',

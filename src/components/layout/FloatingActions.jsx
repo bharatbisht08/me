@@ -51,7 +51,7 @@ export default function FloatingActions() {
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="pointer-events-none fixed bottom-[calc(1rem+var(--floating-offset,0px))] right-4 z-30 flex flex-col items-end gap-3 transition-[bottom] duration-300 sm:bottom-[calc(1.5rem+var(--floating-offset,0px))] sm:right-6">
       <AnimatePresence>
         {showTop && (
           <motion.button

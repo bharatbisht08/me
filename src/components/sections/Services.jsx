@@ -1,10 +1,21 @@
 import { motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
+import { formatINR, getAddon, minPriceFor } from '@/utils/pricing';
+import PricingPreview from '@/components/pricing/PricingPreview';
 import { EASE_OUT_EXPO } from '@/utils/motion';
 import { scrollToSection } from '@/utils/scroll';
 import { Card, Container, Icon, Reveal, SectionHeading } from '@/components/ui';
 
+/** "Starting from ₹2,999" from pricing.js (a category's cheapest plan, or an add-on). */
+function priceLabel(service, labels) {
+  if (service.pricingCategory) return { prefix: labels.priceFrom, value: formatINR(minPriceFor(service.pricingCategory)) };
+  const addon = service.pricingAddon && getAddon(service.pricingAddon);
+  if (addon) return { prefix: labels.priceFrom, value: `${formatINR(addon.price)}${addon.unit ? ` / ${addon.unit}` : ''}` };
+  return service.price ? { prefix: labels.priceFrom, value: service.price } : null;
+}
+
 function ServiceCard({ service, labels, quoteTarget }) {
+  const price = priceLabel(service, labels);
   return (
     <Card interactive padding="none" className="group flex h-full flex-col p-6">
       <span className="mb-5 grid h-11 w-11 place-items-center rounded-btn bg-accent/10 text-accent-fg ring-1 ring-inset ring-accent/25 transition-colors duration-300 group-hover:bg-accent/15 group-hover:ring-accent/40">
@@ -25,9 +36,9 @@ function ServiceCard({ service, labels, quoteTarget }) {
       </ul>
 
       <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
-        {service.price ? (
+        {price ? (
           <p className="text-sm text-fg-muted">
-            {labels.priceFrom} <span className="font-heading text-base font-semibold text-fg">{service.price}</span>
+            {price.prefix} <span className="font-heading text-base font-semibold text-fg">{price.value}</span>
           </p>
         ) : (
           <span />
@@ -148,6 +159,7 @@ export default function Services() {
           ))}
         </Reveal>
 
+        <PricingPreview />
         <Process process={services.process} />
         <TrustStrip items={services.trust} />
       </Container>

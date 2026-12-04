@@ -185,6 +185,14 @@
     text-wrap: balance;
   }
 
+  /* Hide scrollbars on horizontally scrollable strips (tabs on mobile) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Fade the left/right edges of a horizontal strip (marquee) */
   .mask-x-fade {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);

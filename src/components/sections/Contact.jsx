@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import portfolio from '@/data/portfolio';
+import { addons as pricingAddons, categories, extraServices } from '@/data/pricing';
 import { sendContactMessage } from '@/services/contactService';
 import { cn } from '@/utils/cn';
 import { copyText } from '@/utils/clipboard';
 import { interpolate } from '@/utils/format';
 import { EASE_OUT_EXPO } from '@/utils/motion';
 import {
+  addonUnitPrice,
+  estimate,
+  formatINR,
+  formatPlanPrice,
+  getCategory,
+  getPlan,
+  parseAddons,
+  popularPlan,
+  serviceName,
+} from '@/utils/pricing';
+import {
+  AnimatedNumber,
   Button,
   Card,
   Container,
@@ -24,6 +38,9 @@ import {
 } from '@/components/ui';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Service dropdown: every pricing category + Custom Project + Other. */
+const serviceOptions = [...categories.map((c) => ({ id: c.id, name: c.name })), ...extraServices];
 
 /* ------------------------------------------------------------------ */
 /* Left column                                                         */
@@ -172,20 +189,170 @@ function SuccessState({ success, onReset }) {
   );
 }
 
+/** Multi-select add-on chips (prices from pricing.js; the offer can make one free). */
+function AddonChips({ field, register, plan, qty }) {
+  return (
+    <fieldset>
+      <legend className="mb-2.5 flex w-full items-baseline justify-between text-sm font-medium text-fg">
+        {field.label}
+        <span className="text-xs font-normal text-fg-muted">{field.optional}</span>
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {pricingAddons.map((addon) => {
+          const unit = addonUnitPrice(addon, plan);
+          return (
+            <label key={addon.id} className="relative cursor-pointer">
+              <input type="checkbox" value={addon.id} className="peer sr-only" {...register('addons')} />
+              <span
+                className={cn(
+                  'flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-bg/60 px-3.5 text-sm text-fg-secondary transition-colors duration-200 sm:min-h-10',
+                  'hover:border-border-strong hover:text-fg',
+                  'peer-checked:border-accent/60 peer-checked:bg-accent/15 peer-checked:text-fg',
+                  'peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg-surface',
+                )}
+              >
+                {addon.name}
+                {qty[addon.id] > 1 && <span className="text-fg-muted">× {qty[addon.id]}</span>}
+                <span className="text-xs text-fg-muted">· {unit === 0 ? field.free : formatINR(unit)}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Live summary of the chosen plan + add-ons, with a link back to the pricing page. */
+function PlanSummary({ summary, category, plan, quote }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+      className="rounded-card border border-accent/30 bg-accent/[0.04] p-4 sm:p-5"
+      aria-live="polite"
+    >
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-sm font-semibold text-fg">
+          <Icon name="tag" size={15} className="text-accent-fg" />
+          {summary.title}
+        </p>
+        <Link
+          to={`/pricing?category=${category.id}`}
+          className="touch-target rounded-btn text-xs font-medium text-accent-fg transition-colors hover:text-fg"
+        >
+          {summary.change}
+        </Link>
+      </div>
+      <dl className="space-y-1.5 text-sm">
+        <div className="flex justify-between gap-4">
+          <dt className="text-fg-muted">{summary.service}</dt>
+          <dd className="text-right text-fg">{category.name}</dd>
+        </div>
+        <div className="flex justify-between gap-4">
+          <dt className="text-fg-muted">{summary.plan}</dt>
+          <dd className="text-right text-fg">
+            {plan.name} – {formatPlanPrice(plan)}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-4">
+          <dt className="text-fg-muted">{summary.addons}</dt>
+          <dd className="text-right text-fg">
+            {quote.items.length
+              ? quote.items.map((i) => (i.qty > 1 ? `${i.name} × ${i.qty}` : i.name)).join(', ')
+              : summary.none}
+          </dd>
+        </div>
+        <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-accent/20 pt-3">
+          <dt className="font-medium text-fg">{summary.total}</dt>
+          <dd>
+            <AnimatedNumber
+              value={quote.total}
+              format={(n) => `${formatINR(n)}${plan.priceSuffix ?? ''}`}
+              className="font-heading text-2xl font-semibold tracking-tight text-fg"
+            />
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-xs text-fg-muted">{summary.note}</p>
+    </motion.div>
+  );
+}
+
+const PHONE_DIGITS = /^(?:\+?91|0)?([6-9]\d{9})$/;
+const normalisePhone = (value = '') => {
+  const match = value.replace(/[\s()-]/g, '').match(PHONE_DIGITS);
+  return match ? `+91${match[1]}` : value;
+};
+
 function ContactForm({ form }) {
-  const { fields, errors: msg } = form;
+  const { fields, errors: msg, summary } = form;
   const [status, setStatus] = useState('idle'); // idle | success | error
+  const [params] = useSearchParams();
+  const [addonQty, setAddonQty] = useState({}); // quantities chosen on the pricing page
 
   const {
     register,
     handleSubmit,
     watch,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     mode: 'onTouched',
-    defaultValues: { name: '', email: '', company: '', interest: '', budget: '', timeline: '', message: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      interest: '',
+      service: '',
+      plan: '',
+      addons: [],
+      budget: '',
+      timeline: '',
+      message: '',
+    },
   });
+
+  // Pre-fill from the pricing page: /?service=…&plan=…&addons=id1,id2:3#contact
+  useEffect(() => {
+    const service = params.get('service');
+    if (!service || !serviceOptions.some((s) => s.id === service)) return;
+    setValue('service', service);
+    const category = getCategory(service);
+    setValue('plan', category ? (getPlan(service, params.get('plan')) ?? popularPlan(category)).id : '');
+    const qty = parseAddons(params.get('addons') ?? '');
+    setAddonQty(qty);
+    setValue('addons', Object.keys(qty));
+    if (!getValues('interest')) setValue('interest', fields.interest.options[0]);
+  }, [params]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const service = watch('service');
+  const planId = watch('plan');
+  const addonIds = [].concat(watch('addons') || []).filter(Boolean);
+  const category = getCategory(service);
+  const plan = category ? getPlan(service, planId) : undefined;
+
+  // The plan list depends on the service: keep the selected plan valid
+  // (defaults to the popular plan) and clear it for Custom / Other.
+  useEffect(() => {
+    const current = getValues('service');
+    const cat = getCategory(current);
+    if (!cat) {
+      if (getValues('plan')) setValue('plan', '');
+      return;
+    }
+    if (!getPlan(current, getValues('plan'))) setValue('plan', popularPlan(cat).id);
+  }, [service]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const quote = estimate(
+    plan,
+    Object.fromEntries(addonIds.map((id) => [id, addonQty[id] ?? 1])),
+  );
 
   const messageLength = watch('message')?.length ?? 0;
   const { minLength, maxLength } = fields.message;
@@ -194,9 +361,20 @@ function ContactForm({ form }) {
   const onSubmit = async (data) => {
     setStatus('idle');
     try {
-      await sendContactMessage(data);
+      await sendContactMessage({
+        ...data,
+        phone: normalisePhone(data.phone),
+        service: data.service || null,
+        serviceName: serviceName(data.service) || null,
+        plan: plan?.id ?? null,
+        planName: plan?.name ?? null,
+        planPrice: plan?.price ?? null,
+        addons: quote.items.map(({ id, name, qty, unitPrice, total }) => ({ id, name, qty, unitPrice, total })),
+        estimatedTotal: plan ? quote.total : null,
+      });
       setStatus('success');
       reset();
+      setAddonQty({});
     } catch {
       setStatus('error');
     }
@@ -264,14 +442,38 @@ function ContactForm({ form }) {
               </Field>
             </div>
 
-            <Field id="company" label={fields.company.label} optionalLabel={form.optional}>
-              <Input
-                id="company"
-                autoComplete="organization"
-                placeholder={fields.company.placeholder}
-                {...register('company')}
-              />
-            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="phone" label={fields.phone.label} error={errors.phone?.message}>
+                <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 flex items-center border-r border-border pl-3.5 pr-3 text-[15px] text-fg-muted"
+                  >
+                    {fields.phone.prefix}
+                  </span>
+                  <Input
+                    {...a11y('phone')}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
+                    placeholder={fields.phone.placeholder}
+                    className="pl-[4.25rem]"
+                    {...register('phone', {
+                      required: required(fields.phone.label),
+                      validate: (v) => PHONE_DIGITS.test(v.replace(/[\s()-]/g, '')) || msg.phone,
+                    })}
+                  />
+                </div>
+              </Field>
+              <Field id="company" label={fields.company.label} optionalLabel={form.optional}>
+                <Input
+                  id="company"
+                  autoComplete="organization"
+                  placeholder={fields.company.placeholder}
+                  {...register('company')}
+                />
+              </Field>
+            </div>
 
             <InterestChips
               field={fields.interest}
@@ -281,14 +483,34 @@ function ContactForm({ form }) {
             />
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="budget" label={fields.budget.label} optionalLabel={form.optional}>
+              <Field
+                id="service"
+                label={fields.service.label}
+                optionalLabel={form.optional}
+                className={category ? '' : 'sm:col-span-2'}
+              >
                 <Select
-                  id="budget"
-                  placeholder={fields.budget.placeholder}
-                  options={fields.budget.options}
-                  {...register('budget')}
+                  id="service"
+                  placeholder={fields.service.placeholder}
+                  options={serviceOptions.map((s) => ({ value: s.id, label: s.name }))}
+                  {...register('service')}
                 />
               </Field>
+              {category && (
+                <Field id="plan" label={fields.plan.label}>
+                  <Select
+                    id="plan"
+                    placeholder={fields.plan.placeholder}
+                    options={category.plans.map((p) => ({ value: p.id, label: `${p.name} – ${formatPlanPrice(p)}` }))}
+                    {...register('plan')}
+                  />
+                </Field>
+              )}
+            </div>
+
+            <AddonChips field={fields.addons} register={register} plan={plan} qty={addonQty} />
+
+            <div className="grid gap-5 sm:grid-cols-2">
               <Field id="timeline" label={fields.timeline.label} error={errors.timeline?.message}>
                 <Select
                   {...a11y('timeline')}
@@ -297,7 +519,22 @@ function ContactForm({ form }) {
                   {...register('timeline', { required: msg.select })}
                 />
               </Field>
+              {/* With a plan chosen, the estimate replaces the budget question. */}
+              {!plan && (
+                <Field id="budget" label={fields.budget.label} optionalLabel={form.optional}>
+                  <Select
+                    id="budget"
+                    placeholder={fields.budget.placeholder}
+                    options={fields.budget.options}
+                    {...register('budget')}
+                  />
+                </Field>
+              )}
             </div>
+
+            <AnimatePresence initial={false}>
+              {plan && <PlanSummary summary={summary} category={category} plan={plan} quote={quote} />}
+            </AnimatePresence>
 
             <Field
               id="message"

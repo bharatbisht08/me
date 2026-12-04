@@ -65,6 +65,31 @@ Put images in `public/` and reference them from the data file with a leading sla
   `'wordpress'` (add `lmsUrl` for a lending platform's LMS).
 - Social share image: `public/og-image.png` (1200×630). A generated placeholder is included.
 
+## Pricing page
+
+`/pricing` is a separate page (react-router). **All prices live in
+[`src/data/pricing.js`](src/data/pricing.js)**: categories, plans, add-ons, the launch
+offer, payment terms, FAQs and the page copy. Change a price there and it updates on the
+pricing page, the quote calculator, the contact form and the home-page teasers.
+
+- **Plans**: each category lists its features once with the tier they start at; each
+  plan's `features[]` / `notIncluded[]` and the comparison table are derived from that.
+- **Offer**: set `offer.endDate` (YYYY-MM-DD). The banner and countdown hide
+  automatically after that date, and the add-ons in `offer.freeAddons` (setup work) become free on Standard/Advanced plans.
+- **Development cost only**: plan and add-on prices are labour only; third-party costs (domain, hosting, themes/plugins, paid APIs, gateway fees) are paid by the client at actual cost — see `pricingPage.devCostNote`.
+- **GST note**: `payment.gstMode` is `'exclusive'` ("Prices exclusive of GST") or `'none'`
+  ("No hidden charges").
+- **Shareable tabs**: `/pricing?category=wordpress-ecommerce`.
+
+"Choose Plan" and "Get This Quote" open the home page contact form pre-filled:
+
+```
+/?service=<categoryId>&plan=<planId>&addons=logo,extra-page:3#contact
+```
+
+The contact form reads these params, scrolls to `#contact`, selects the service, plan and
+add-ons, and shows a live "Selected plan summary" with the estimated total.
+
 ## Connecting the contact form
 
 The form is UI-only for now. Submission goes through a single function:
@@ -86,7 +111,9 @@ export async function sendContactMessage(payload) {
 }
 ```
 
-`payload` = `{ name, email, company, interest, budget, timeline, message }`.
+`payload` = `{ name, email, phone (+91…), company, interest, service, serviceName, plan,
+planName, planPrice, addons[], estimatedTotal, budget, timeline, message }` — see the JSDoc
+in `contactService.js`.
 Works with your own API, a serverless function, Formspree, Web3Forms, EmailJS, etc.
 Put secrets/URLs in `.env.local` (git-ignored) as `VITE_…` variables.
 
@@ -114,9 +141,11 @@ src/
   WCAG AA colour contrast, `prefers-reduced-motion` respected everywhere.
 - **Performance:** below-the-fold sections are code-split with `React.lazy`, images are
   lazy-loaded, and animations use transform/opacity only.
-- **404:** any path other than `/` renders the custom 404 page. Configure your host to
-  serve `index.html` for unknown paths (Netlify: `/* /index.html 200`; Vercel does this
-  for SPAs; GitHub Pages: copy `index.html` to `404.html` after building).
+- **Routing & 404:** `/` and `/pricing` (react-router); anything else renders the custom
+  404 page. Configure your host to serve `index.html` for unknown paths (Netlify:
+  `/* /index.html 200`; Vercel does this for SPAs; GitHub Pages: copy `index.html` to
+  `404.html`). The build also writes `dist/pricing/index.html` with the pricing page's own
+  SEO tags, so shared `/pricing` links get the right preview.
 
 ## Themes & design tokens
 

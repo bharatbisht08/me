@@ -25,8 +25,16 @@ const SIMULATED_DELAY_MS = 1500;
  * @param {{
  *   name: string,
  *   email: string,
+ *   phone: string,              // normalised, e.g. "+919876543210"
  *   company?: string,
  *   interest: string,
+ *   service: string | null,     // pricing category id, "custom" or "other"
+ *   serviceName: string | null,
+ *   plan: string | null,        // plan id within the service, e.g. "standard"
+ *   planName: string | null,
+ *   planPrice: number | null,   // INR
+ *   addons: { id: string, name: string, qty: number, unitPrice: number, total: number }[],
+ *   estimatedTotal: number | null, // plan + add-ons, INR
  *   budget?: string,
  *   timeline: string,
  *   message: string,

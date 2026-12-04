@@ -1,6 +1,7 @@
-import { forwardRef } from 'react';
+import { forwardRef, isValidElement } from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/utils/cn';
-import { scrollToSection } from '@/utils/scroll';
+import useGoToSection from '@/hooks/useGoToSection';
 import Icon from './Icon';
 
 const base =
@@ -31,10 +32,11 @@ const iconSizes = { sm: 14, md: 16, lg: 18 };
 /**
  * Button
  *
- * Renders a <button> by default, an <a> when `href` is set, and smooth-scrolls
- * to a section when `scrollTo` is set (e.g. scrollTo="contact").
+ * Renders a <button> by default, an <a> when `href` is set, a router <Link>
+ * when `to` is set (e.g. to="/pricing"), and smooth-scrolls to a section when
+ * `scrollTo` is set (e.g. scrollTo="contact") — from any page.
  *
- * Icons can be a registry name ("arrow-right") or a component.
+ * Icons can be a registry name ("arrow-right"), a component, or an element.
  * `loading` shows a spinner, disables the button and sets aria-busy.
  */
 const Button = forwardRef(function Button(
@@ -44,6 +46,7 @@ const Button = forwardRef(function Button(
     leftIcon,
     rightIcon,
     href,
+    to,
     scrollTo,
     external,
     className,
@@ -56,11 +59,13 @@ const Button = forwardRef(function Button(
   },
   ref,
 ) {
+  const goToSection = useGoToSection();
   const classes = cn(base, variants[variant], sizes[size], loading && 'disabled:opacity-100', className);
   const iconSize = iconSizes[size];
 
   const renderIcon = (icon, position) => {
     if (!icon) return null;
+    if (isValidElement(icon)) return icon;
     const iconProps = typeof icon === 'string' ? { name: icon } : { as: icon };
     return (
       <Icon
@@ -86,11 +91,19 @@ const Button = forwardRef(function Button(
     </>
   );
 
+  if (to) {
+    return (
+      <Link ref={ref} to={to} className={classes} onClick={onClick} {...props}>
+        {content}
+      </Link>
+    );
+  }
+
   if (href || scrollTo) {
     const handleClick = (event) => {
       if (scrollTo) {
         event.preventDefault();
-        scrollToSection(scrollTo);
+        goToSection(scrollTo);
       }
       onClick?.(event);
     };

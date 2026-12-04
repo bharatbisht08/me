@@ -1,34 +1,65 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import portfolio from './src/data/portfolio.js';
+import { pricingPage } from './src/data/pricing.js';
 import { buildSeo } from './src/utils/seo.js';
 
 const escape = (v) =>
   String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const SEO_START = '<!--seo:start-->';
+const SEO_END = '<!--seo:end-->';
+
+/** Title / meta / Open Graph / Twitter / JSON-LD tags as HTML. */
+function seoTags(overrides) {
+  const seo = buildSeo(portfolio, overrides);
+  return [
+    SEO_START,
+    `<title data-rh="true">${escape(seo.title)}</title>`,
+    ...seo.tags.map((t) =>
+      t.property
+        ? `<meta data-rh="true" property="${t.property}" content="${escape(t.content)}" />`
+        : `<meta data-rh="true" name="${t.name}" content="${escape(t.content)}" />`,
+    ),
+    ...seo.links.map((l) => `<link data-rh="true" rel="${l.rel}" href="${escape(l.href)}" />`),
+    `<script data-rh="true" type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>`,
+    SEO_END,
+  ].join('\n    ');
+}
+
 /**
- * Writes title / meta / Open Graph / Twitter / JSON-LD tags from
- * src/data/portfolio.js into index.html, so link previews work for crawlers
- * that don't execute JavaScript. `data-rh` lets react-helmet-async take them
- * over at runtime instead of duplicating them.
+ * Writes SEO tags from src/data into the HTML at build time, so link previews
+ * work for crawlers that don't execute JavaScript. `data-rh` lets
+ * react-helmet-async take them over at runtime instead of duplicating them.
+ *
+ * Also emits dist/pricing/index.html with the pricing page's own tags.
  */
 function seoHtml() {
+  let outDir = 'dist';
   return {
     name: 'portfolio-seo-html',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
     transformIndexHtml(html) {
-      const seo = buildSeo(portfolio);
-      const tags = [
-        `<title data-rh="true">${escape(seo.title)}</title>`,
-        ...seo.tags.map((t) =>
-          t.property
-            ? `<meta data-rh="true" property="${t.property}" content="${escape(t.content)}" />`
-            : `<meta data-rh="true" name="${t.name}" content="${escape(t.content)}" />`,
-        ),
-        ...seo.links.map((l) => `<link data-rh="true" rel="${l.rel}" href="${escape(l.href)}" />`),
-        `<script data-rh="true" type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>`,
-      ].join('\n    ');
-      return html.replace('<!--seo-->', tags);
+      return html.replace('<!--seo-->', seoTags());
+    },
+    closeBundle() {
+      let html;
+      try {
+        html = readFileSync(resolve(outDir, 'index.html'), 'utf8');
+      } catch {
+        return; // dev server — nothing to write
+      }
+      const start = html.indexOf(SEO_START);
+      const end = html.indexOf(SEO_END) + SEO_END.length;
+      if (start < 0 || end < start) return;
+      const pricingHtml = html.slice(0, start) + seoTags(pricingPage.seo) + html.slice(end);
+      mkdirSync(resolve(outDir, 'pricing'), { recursive: true });
+      writeFileSync(resolve(outDir, 'pricing', 'index.html'), pricingHtml);
     },
   };
 }

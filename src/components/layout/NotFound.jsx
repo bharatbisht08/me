@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
 import { fadeUp, stagger } from '@/utils/motion';
@@ -13,13 +14,13 @@ export default function NotFound() {
       <Seo overrides={{ title: notFound.metaTitle, noindex: true }} />
       <header className="absolute inset-x-0 top-0 z-10">
         <Container className="flex h-16 items-center">
-          <a
-            href="/"
+          <Link
+            to="/"
             className="inline-flex items-baseline rounded-btn font-heading text-lg font-semibold tracking-tight text-fg"
           >
             {meta.logoText}
             <span aria-hidden="true" className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-          </a>
+          </Link>
         </Container>
       </header>
 
@@ -49,7 +50,7 @@ export default function NotFound() {
               {notFound.description}
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10">
-              <Button href={notFound.cta.href} size="lg" leftIcon={notFound.cta.icon}>
+              <Button to={notFound.cta.href} size="lg" leftIcon={notFound.cta.icon}>
                 {notFound.cta.label}
               </Button>
             </motion.div>

@@ -1,14 +1,26 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
+import TechIcon from './TechIcon';
 
 /**
  * Segmented tabs with an animated active pill (shared layoutId).
- *   <Tabs tabs={[{ id, label, count? }]} value={id} onChange={setId} layoutId="skills-tab" />
+ *   <Tabs tabs={[{ id, label, count?, icon? }]} value={id} onChange={setId} layoutId="skills-tab" />
  * Arrow keys move between tabs (WAI-ARIA tabs pattern).
+ * `scrollable` keeps tabs on one line and scrolls horizontally on small screens.
  */
-export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix, className }) {
+export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix, scrollable = false, className }) {
   const listRef = useRef(null);
+
+  // Keep the active tab visible inside a horizontally scrolling list.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!scrollable || !list) return;
+    const tab = list.querySelector('[aria-selected="true"]');
+    if (!tab) return;
+    const left = tab.offsetLeft - list.clientWidth / 2 + tab.clientWidth / 2;
+    list.scrollTo({ left, behavior: 'smooth' });
+  }, [value, scrollable]);
 
   const onKeyDown = (event) => {
     const index = tabs.findIndex((t) => t.id === value);
@@ -30,7 +42,11 @@ export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix,
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        'inline-flex max-w-full flex-wrap gap-1 rounded-[10px] border border-border bg-bg-surface p-1',
+        'gap-1 rounded-[10px] border border-border bg-bg-surface p-1',
+        scrollable
+          ? // Right-edge fade hints that more tabs scroll into view on small screens.
+            'no-scrollbar flex w-full flex-nowrap overflow-x-auto [mask-image:linear-gradient(to_right,#000_80%,transparent)] md:inline-flex md:w-auto md:max-w-full md:[mask-image:none]'
+          : 'inline-flex max-w-full flex-wrap',
         className,
       )}
     >
@@ -58,6 +74,7 @@ export default function Tabs({ tabs, value, onChange, layoutId, label, idPrefix,
                 transition={{ type: 'spring', stiffness: 420, damping: 36 }}
               />
             )}
+            {tab.icon && <TechIcon name={tab.icon} size={16} className="relative shrink-0" />}
             <span className="relative">{tab.label}</span>
             {tab.count != null && (
               <span

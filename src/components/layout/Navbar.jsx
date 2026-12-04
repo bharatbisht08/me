@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
 import { cn } from '@/utils/cn';
 import { EASE_OUT_EXPO } from '@/utils/motion';
-import { scrollToSection } from '@/utils/scroll';
+import useGoToSection from '@/hooks/useGoToSection';
 import useScrolled from '@/hooks/useScrolled';
 import useActiveSection from '@/hooks/useActiveSection';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
@@ -16,8 +17,17 @@ export default function Navbar() {
 
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled(20);
-  const active = useActiveSection(links.map((link) => link.target));
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const goToSection = useGoToSection();
+  // Links are either home-page sections ({ target }) or separate pages ({ to }).
+  const activeSection = useActiveSection(pathname === '/' ? links.filter((l) => l.target).map((l) => l.target) : []);
   useLockBodyScroll(open);
+
+  const linkKey = (link) => link.target ?? link.to;
+  const isActive = (link) => (link.to ? pathname === link.to : activeSection === link.target);
+  const hrefFor = (link) => link.to ?? (pathname === '/' ? `#${link.target}` : `/#${link.target}`);
+  const currentAttr = (link) => (isActive(link) ? (link.to ? 'page' : 'location') : undefined);
 
   // Close the mobile menu on Escape or when resizing up to desktop.
   useEffect(() => {
@@ -32,15 +42,16 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const go = (event, target) => {
+  const go = (event, link) => {
     event.preventDefault();
+    const run = () => (link.to ? navigate(link.to) : goToSection(link.target));
     if (!open) {
-      scrollToSection(target);
+      run();
       return;
     }
-    // Close the menu first; scroll once the body scroll-lock has been released.
+    // Close the menu first; act once the body scroll-lock has been released.
     setOpen(false);
-    requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(target)));
+    requestAnimationFrame(() => requestAnimationFrame(run));
   };
 
   const glass = scrolled || open;
@@ -65,19 +76,19 @@ export default function Navbar() {
           {/* Desktop links */}
           <ul className="hidden items-center gap-1 lg:flex">
             {links.map((link) => {
-              const isActive = active === link.target;
+              const active = isActive(link);
               return (
-                <li key={link.target}>
+                <li key={linkKey(link)}>
                   <a
-                    href={`#${link.target}`}
-                    onClick={(e) => go(e, link.target)}
-                    aria-current={isActive ? 'location' : undefined}
+                    href={hrefFor(link)}
+                    onClick={(e) => go(e, link)}
+                    aria-current={currentAttr(link)}
                     className={cn(
                       'relative block rounded-btn px-3 py-2 text-sm transition-colors duration-200',
-                      isActive ? 'text-fg' : 'text-fg-secondary hover:text-fg',
+                      active ? 'text-fg' : 'text-fg-secondary hover:text-fg',
                     )}
                   >
-                    {isActive && (
+                    {active && (
                       <motion.span
                         layoutId="nav-active-pill"
                         className="absolute inset-0 -z-10 rounded-btn border border-border bg-bg-raised"
@@ -153,10 +164,10 @@ export default function Navbar() {
                 className="flex flex-col"
               >
                 {links.map((link, i) => {
-                  const isActive = active === link.target;
+                  const active = isActive(link);
                   return (
                     <motion.li
-                      key={link.target}
+                      key={linkKey(link)}
                       variants={{
                         hidden: { opacity: 0, y: 12 },
                         visible: { opacity: 1, y: 0, transition: { ease: EASE_OUT_EXPO, duration: 0.5 } },
@@ -164,12 +175,12 @@ export default function Navbar() {
                       className="border-b border-border"
                     >
                       <a
-                        href={`#${link.target}`}
-                        onClick={(e) => go(e, link.target)}
-                        aria-current={isActive ? 'location' : undefined}
+                        href={hrefFor(link)}
+                        onClick={(e) => go(e, link)}
+                        aria-current={currentAttr(link)}
                         className={cn(
-                          'group flex items-baseline justify-between py-4 font-heading text-3xl font-medium tracking-tight transition-colors sm:text-4xl',
-                          isActive ? 'text-fg' : 'text-fg-secondary hover:text-fg',
+                          'group flex items-baseline justify-between py-3.5 font-heading text-3xl font-medium tracking-tight transition-colors sm:text-4xl',
+                          active ? 'text-fg' : 'text-fg-secondary hover:text-fg',
                         )}
                       >
                         <span className="flex items-baseline gap-4">

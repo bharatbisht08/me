@@ -19,7 +19,8 @@ export function buildSeo(portfolio, overrides = {}, theme = 'light') {
   const meta = { ...portfolio.meta, ...overrides };
   const themeColor = typeof meta.themeColor === 'object' ? meta.themeColor[theme] : meta.themeColor;
   const image = absolute(meta.siteUrl, meta.ogImage);
-  const url = meta.siteUrl ? `${meta.siteUrl.replace(/\/$/, '')}/` : '';
+  const path = meta.path || '/';
+  const url = meta.siteUrl ? `${meta.siteUrl.replace(/\/$/, '')}${path}` : '';
 
   const tags = [
     { name: 'description', content: meta.description },

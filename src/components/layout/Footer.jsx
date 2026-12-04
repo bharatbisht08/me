@@ -1,8 +1,10 @@
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
 import { interpolate } from '@/utils/format';
 import { fadeUp, stagger } from '@/utils/motion';
-import { scrollToSection, scrollToTop } from '@/utils/scroll';
+import { scrollToTop } from '@/utils/scroll';
+import useGoToSection from '@/hooks/useGoToSection';
 import { Badge, Button, Container, Icon, SocialLinks } from '@/components/ui';
 import Logo from './Logo';
 
@@ -10,10 +12,14 @@ export default function Footer() {
   const { personal, availability, navigation, footer } = portfolio;
   const { cta } = footer;
   const year = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const goToSection = useGoToSection();
 
   return (
     <footer className="relative overflow-hidden border-t border-border">
-      {/* ---------- Closing CTA ---------- */}
+      {/* ---------- Closing CTA (the pricing page has its own) ---------- */}
+      {pathname !== '/pricing' && (
       <div className="relative isolate">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="bg-dots mask-radial-fade absolute inset-0 opacity-60" />
@@ -63,6 +69,7 @@ export default function Footer() {
           </motion.div>
         </Container>
       </div>
+      )}
 
       {/* ---------- Bottom ---------- */}
       <div className="border-t border-border bg-bg-surface/40">
@@ -86,12 +93,13 @@ export default function Footer() {
               </p>
               <ul className="grid grid-cols-2 gap-x-6 sm:gap-y-2.5">
                 {navigation.links.map((link) => (
-                  <li key={link.target}>
+                  <li key={link.target ?? link.to}>
                     <a
-                      href={`#${link.target}`}
+                      href={link.to ?? (pathname === '/' ? `#${link.target}` : `/#${link.target}`)}
                       onClick={(e) => {
                         e.preventDefault();
-                        scrollToSection(link.target);
+                        if (link.to) navigate(link.to);
+                        else goToSection(link.target);
                       }}
                       className="inline-flex min-h-11 min-w-11 items-center text-sm text-fg-secondary transition-colors hover:text-fg sm:min-h-0 sm:min-w-0"
                     >

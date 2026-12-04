@@ -1,10 +1,13 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import portfolio from '@/data/portfolio';
+import { pricingTeaser } from '@/data/pricing';
+import { fillPrices } from '@/utils/pricing';
 import { fadeUp, stagger } from '@/utils/motion';
 import { scrollToSection } from '@/utils/scroll';
 import useIntro from '@/hooks/useIntro';
 import useTypewriter from '@/hooks/useTypewriter';
-import { AnimatedCounter, Badge, Button, Container, SocialLinks } from '@/components/ui';
+import { AnimatedCounter, Badge, Button, Container, Icon, SocialLinks } from '@/components/ui';
 import HeroCodeCard from './HeroCodeCard';
 
 export default function Hero() {
@@ -94,12 +97,28 @@ export default function Hero() {
               </Button>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="mt-10 flex items-center gap-4">
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
-                {hero.socialsLabel}
-              </span>
-              <span className="h-px w-8 bg-border" aria-hidden="true" />
-              <SocialLinks links={personal.socials} />
+            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
+                  {hero.socialsLabel}
+                </span>
+                <span className="h-px w-8 bg-border" aria-hidden="true" />
+                <SocialLinks links={personal.socials} />
+              </div>
+              {/* Pricing teaser → /pricing */}
+              <Link
+                to="/pricing"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-bg-surface/70 py-1.5 pl-2 pr-3.5 text-sm shadow-card backdrop-blur transition-colors hover:border-accent/50"
+              >
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-success/15 text-success">
+                  <Icon name="tag" size={14} />
+                </span>
+                <span className="text-fg-secondary">{fillPrices(pricingTeaser.hero.text)}</span>
+                <span className="flex items-center gap-1 font-medium text-accent-fg">
+                  {pricingTeaser.hero.cta}
+                  <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             </motion.div>
           </motion.div>
 

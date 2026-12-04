@@ -55,11 +55,15 @@ export const Select = forwardRef(function Select({ className, placeholder, optio
         {...props}
       >
         <option value="">{placeholder}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
+        {options.map((o) => {
+          // Options can be strings or { value, label } objects.
+          const { value, label } = typeof o === 'string' ? { value: o, label: o } : o;
+          return (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          );
+        })}
       </select>
       <Icon
         name="chevron-right"
