@@ -17,6 +17,7 @@ import {
   SiReact,
   SiTailwindcss,
   SiTypescript,
+  SiWordpress,
 } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 import Icon, { icons } from './Icon';
@@ -42,6 +43,7 @@ export const techLogos = {
   react: SiReact,
   tailwind: SiTailwindcss,
   typescript: SiTypescript,
+  wordpress: SiWordpress,
 };
 
 export const isBrandLogo = (name) => Boolean(techLogos[name]);

@@ -135,9 +135,14 @@ export default function Services() {
       <Container>
         <SectionHeading {...sections.services} />
 
-        <Reveal as="ul" staggerChildren={0.07} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Centred wrap so an odd last row stays balanced. */}
+        <Reveal as="ul" staggerChildren={0.07} className="flex flex-wrap justify-center gap-5">
           {services.items.map((service) => (
-            <Reveal.Item as="li" key={service.title}>
+            <Reveal.Item
+              as="li"
+              key={service.title}
+              className="w-full md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+            >
               <ServiceCard service={service} labels={services.labels} quoteTarget={services.quoteTarget} />
             </Reveal.Item>
           ))}

@@ -29,7 +29,7 @@ Components never hardcode copy, so you don't need to touch any component to upda
 | About text, quick facts, values      | `about`                                      |
 | Skills, levels, categories           | `skills`                                     |
 | Work history & education             | `experience`                                 |
-| Projects, filters, modal labels      | `projects`                                   |
+| Work areas & live projects           | `projects.workAreas`, `projects.live`        |
 | Services, process, trust points      | `services`                                   |
 | Testimonials, "companies" row        | `testimonials`                               |
 | Contact cards, form labels, errors   | `contact`                                    |
@@ -48,7 +48,7 @@ Components never hardcode copy, so you don't need to touch any component to upda
 
 ### Sample content (important)
 
-Items marked `sample: true` (currently all **projects** and **testimonials**) are visible in
+Items marked `sample: true` (currently the **testimonials**) are visible in
 `npm run dev` with a "Sample" badge, but are **automatically removed from production
 builds**. A section with nothing real in it hides itself. Replace them with real entries
 and delete `sample: true` before deploying.
@@ -59,8 +59,10 @@ Put images in `public/` and reference them from the data file with a leading sla
 (e.g. `avatar: '/bharat.webp'`). Use **WebP**; all images are lazy-loaded.
 
 - Profile photo: `personal.avatar` (4:5 portrait, ~800×1000).
-- Project screenshots: `projects.items[].image` and `gallery` (16:10, ~1600×1000).
-  Without them, a generated app mockup is shown.
+- Live project screenshots: `projects.live.items[].image` (desktop, 1440×900) and
+  `mobileImage` (phone, 390×844 @2x) in `public/projects/`. Without them, a generated app
+  mockup is shown. To add a project, add an entry with `category: 'lending'` or
+  `'wordpress'` (add `lmsUrl` for a lending platform's LMS).
 - Social share image: `public/og-image.png` (1200×630). A generated placeholder is included.
 
 ## Connecting the contact form

@@ -123,6 +123,14 @@ export function MockScreen({ variant = 0, color = '#6366F1' }) {
  * Screenshot inside a browser mockup (3 dots + address bar).
  * Falls back to a generated mockup when `src` is empty.
  */
+const hostname = (url = '') => {
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+
 export default function ProjectVisual({
   project,
   src,
@@ -152,7 +160,7 @@ export default function ProjectVisual({
               compact ? 'max-w-[60%] px-2 py-0.5 text-[10px]' : 'max-w-[55%] px-3 py-1 text-[11px]',
             )}
           >
-            {project.url}
+            {hostname(project.url)}
           </div>
         )}
         {project.url && <div className={compact ? 'w-[34px]' : 'w-[42px]'} aria-hidden="true" />}
